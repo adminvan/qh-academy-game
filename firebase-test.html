@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QH Academy – Kiểm tra Firebase Auth</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:#0b1730;color:#f7f8fb;font:15px/1.5 system-ui,sans-serif}.wrap{max-width:620px;margin:30px auto}.card{background:#122342;border:1px solid #52698b;border-radius:18px;padding:22px;margin:14px 0}h1,h2{color:#f5dfa5}input{display:block;width:100%;margin:9px 0;padding:12px;border-radius:9px;border:1px solid #52698b;background:#09162c;color:white}button{padding:11px 16px;border:0;border-radius:9px;background:#e8c879;color:#17233b;font-weight:700;cursor:pointer;margin:5px 5px 5px 0}.secondary{background:#294365;color:#fff}.status{padding:12px;background:#09162c;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere}.hint{color:#aab8cf;font-size:13px}
+</style>
+</head>
+<body><main class="wrap">
+<h1>QH ACADEMY</h1><p class="hint">Trang kiểm tra đăng nhập Firebase – chưa đọc hoặc ghi dữ liệu trò chơi.</p>
+<section class="card"><h2>1. Đăng nhập Admin</h2><input id="email" type="email" autocomplete="username" placeholder="Email quản trị"><input id="password" type="password" autocomplete="current-password" placeholder="Mật khẩu Firebase"><button id="adminBtn">Đăng nhập Admin</button></section>
+<section class="card"><h2>2. Kiểm tra người chơi</h2><p class="hint">Nút này tạo phiên đăng nhập ẩn danh để kiểm tra UID người chơi.</p><button class="secondary" id="guestBtn">Đăng nhập người chơi ẩn danh</button><button class="secondary" id="outBtn">Đăng xuất</button></section>
+<section class="card"><h2>Trạng thái</h2><div id="status" class="status">Đang khởi tạo Firebase…</div></section>
+</main>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
+import { getAuth, signInWithEmailAndPassword, signInAnonymously, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+const firebaseConfig={apiKey:'AIzaSyDA-sdn_LqMmT9Ell0EW5jHUkAXTr9VG6A',authDomain:'qh-academy-mini-game.firebaseapp.com',databaseURL:'https://qh-academy-mini-game-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'qh-academy-mini-game',storageBucket:'qh-academy-mini-game.firebasestorage.app',messagingSenderId:'721805257293',appId:'1:721805257293:web:961ea8198ef3b694f20a04'};
+const status=document.getElementById('status');
+try{
+ const app=initializeApp(firebaseConfig);const auth=getAuth(app);
+ onAuthStateChanged(auth,user=>{status.textContent=user?`Đã đăng nhập\nUID: ${user.uid}\nLoại tài khoản: ${user.isAnonymous?'Ẩn danh':'Email/Password'}\nEmail: ${user.email||'(không có)'}`:'Chưa đăng nhập.'});
+ document.getElementById('adminBtn').onclick=async()=>{try{const email=document.getElementById('email').value.trim();const password=document.getElementById('password').value;if(!email||!password){status.textContent='Vui lòng nhập email và mật khẩu.';return}await signInWithEmailAndPassword(auth,email,password);document.getElementById('password').value='';}catch(e){status.textContent='Đăng nhập thất bại: '+(e.code||e.message)}};
+ document.getElementById('guestBtn').onclick=async()=>{try{await signInAnonymously(auth)}catch(e){status.textContent='Đăng nhập ẩn danh thất bại: '+(e.code||e.message)}};
+ document.getElementById('outBtn').onclick=async()=>{try{await signOut(auth)}catch(e){status.textContent='Đăng xuất thất bại: '+(e.code||e.message)}};
+}catch(e){status.textContent='Không khởi tạo được Firebase: '+e.message}
+</script></body></html>
