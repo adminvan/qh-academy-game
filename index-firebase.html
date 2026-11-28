@@ -101,7 +101,7 @@ async function join(){
   const cloud=snap.val();
   if(cloud){db.players[n]={points:Number(cloud.points||0),plays:Number(cloud.plays||0),round:cloud.round||null};if(cloud.sessionStart){sessionStart=Number(cloud.sessionStart);localStorage.setItem(SESSION_KEY,String(sessionStart));}}
   if(!db.players[n])db.players[n]={points:0,plays:0};
-  if(!sessionStart){sessionStart=Date.now();localStorage.setItem(SESSION_KEY,String(sessionStart));}
+ if(sessionStart){localStorage.setItem(SESSION_KEY,String(sessionStart));}
   save();document.getElementById('welcome').textContent='Xin chào '+n+'! Đã kết nối Firebase (UID: '+firebaseUser.uid+').';startSessionClock();
  }catch(e){alert('Không thể kết nối Firebase: '+(e.message||e.code||e));console.error(e)}
 }
