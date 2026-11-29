@@ -535,22 +535,62 @@ function editRoundQuestion(mode,index){
  document.getElementById('qText').scrollIntoView({behavior:'smooth',block:'center'});
 }
 function cancelEditRoundQuestion(){resetQuestionEditor();updateQuestionImageUI();}
-async function uploadQuestionImages(files,mode){
- const uploaded=[];
- for(const file of files){
-  const safeName=String(file.name||'image').replace(/[^a-zA-Z0-9._-]/g,'_').slice(-80);
-  const path=`rounds/${activeRoundId}/questions/${mode}/${Date.now()}_${Math.random().toString(36).slice(2)}_${safeName}`;
-  const ref=firebaseStorage.ref().child(path);
-  try{await ref.put(file,{contentType:file.type});const url=await ref.getDownloadURL();uploaded.push({url,path,name:file.name||safeName,type:file.type,size:file.size});}
-  catch(e){for(const im of uploaded){try{await firebaseStorage.ref().child(im.path).delete()}catch(_){};}throw new Error('Không tải được ảnh lên Firebase Storage. Hãy kiểm tra Storage đã được bật và Storage Rules đã cấp quyền cho Admin. Chi tiết: '+(e.message||e.code||e));}
- }
- return uploaded;
-}
-async function deleteStoredQuestionImages(images){
- for(const im of images||[]){if(im?.path){try{await firebaseStorage.ref().child(im.path).delete()}catch(e){console.warn('Không xóa được ảnh cũ trên Storage:',im.path,e);}}}
+const CLOUDINARY_CLOUD_NAME = "fpxupqps";
+const CLOUDINARY_UPLOAD_PRESET = "qh_academy_game";
+
+async function uploadQuestionImages(files, mode) {
+  const uploaded = [];
+
+  for (const file of files) {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+    formData.append(
+      "folder",
+      `qh-academy/rounds/${activeRoundId}/questions/${mode}`
+    );
+
+    const response = await fetch(
+      `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+      {
+        method: "POST",
+        body: formData
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.secure_url) {
+      throw new Error(
+        data.error?.message || "Không thể tải ảnh lên Cloudinary."
+      );
+    }
+
+    uploaded.push({
+      url: data.secure_url,
+      public_id: data.public_id,
+      name: file.name || "image",
+      type: file.type,
+      size: file.size,
+      provider: "cloudinary"
+    });
+  }
+
+  return uploaded;
 }
 
-function normalizeQuestion(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/đ/g,"d").replace(/[^a-z0-9]+/g," ").trim();}
+async function deleteStoredQuestionImages(images) {
+  for (const im of images || []) {
+    if (!im || !im.path || im.provider === "cloudinary") continue;
+
+    try {
+      await firebaseStorage.ref().child(im.path).delete();
+    } catch (e) {
+      console.warn("Không xóa được ảnh Firebase Storage cũ:", e);
+    }
+  }
+}
+  function normalizeQuestion(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/đ/g,"d").replace(/[^a-z0-9]+/g," ").trim();}
 function showQuestionList(){
  const el=document.getElementById("questionList");if(!el)return;let html="";
  for(const k of Object.keys(GAME_LABELS)){
