@@ -16,9 +16,9 @@ input,button,textarea,select{font:inherit}input{background:#09162c;color:white;b
 <body><main class="wrap">
 <header class="top"><div class="brand">QH ACADEMY<small>ADMIN VÂN – ĐIỀU HÀNH MINI GAME</small></div><div class="pill">✦ MINI GAME COMMUNITY</div></header>
 <section class="hero"><div class="eyebrow">LEARN • PLAY • CONNECT</div><h1>SÂN CHƠI <span class="gold">TRI THỨC</span></h1>
-<p>Nhập tên để đăng ký tham gia. Khi Admin kiểm tra đủ người và bấm BẮT ĐẦU, tất cả người chơi mới được vào 4 thử thách. Thời gian thi là 15 phút.</p>
-<div class="join"><input id="playerName" maxlength="24" placeholder="Nhập tên thành viên của bạn"><button id="joinBtn" onclick="join()">Chơi ngay</button></div>
-<div id="welcome" class="muted" style="margin-top:10px;font-size:13px">Nhập tên và bấm Chơi ngay để đăng ký. Vui lòng chờ Admin xác nhận và bắt đầu trò chơi.</div><div id="roundCountdown" class="pill" style="display:inline-block;margin-top:10px">Chưa bắt đầu tính giờ</div>
+<p>Nhập họ tên và số điện thoại để tham gia. Mỗi thiết bị/trình duyệt đăng ký một lần; đồng hồ 15 phút bắt đầu ngay khi bạn bấm CHƠI NGAY.</p>
+<div class="join" style="flex-direction:column"><input id="playerName" maxlength="24" placeholder="Nhập họ tên của bạn"><input id="playerPhone" maxlength="15" inputmode="tel" placeholder="Nhập số điện thoại"><button id="joinBtn" onclick="join()">Chơi ngay</button></div>
+<div id="welcome" class="muted" style="margin-top:10px;font-size:13px">Nhập họ tên và số điện thoại. Thời gian 15 phút riêng bắt đầu ngay sau khi đăng ký thành công.</div><div id="roundCountdown" class="pill" style="display:inline-block;margin-top:10px">Chưa bắt đầu tính giờ</div>
 </section>
 <section class="stats"><div class="stat"><b id="myPoints">0</b><span>ĐIỂM CỦA BẠN</span></div><div class="stat"><b id="myPlays">0/4</b><span>PHẦN ĐÃ HOÀN THÀNH</span></div><div class="stat"><b id="myRank">—</b><span>THỨ HẠNG</span></div></section>
 <div class="sectionhead"><h2>🎮 Chọn thử thách</h2><small>Không cần chơi theo thứ tự</small></div>
@@ -27,14 +27,14 @@ input,button,textarea,select{font:inherit}input{background:#09162c;color:white;b
 <div class="game" id="game-speed"><div class="emoji">⏱️</div><h3>Thử thách thời gian</h3><p>8 câu hỏi • 45 giây cho mỗi câu.</p><button onclick="startGame('speed')">Bắt đầu</button></div>
 <div class="game" id="game-picture"><div class="emoji">🔍</div><h3>Đuổi hình bắt chữ</h3><p>1 câu đố hình ảnh • Không giới hạn thời gian.</p><button onclick="startGame('picture')">Giải đố</button></div>
 <div class="game" id="game-trend"><div class="emoji">📈</div><h3>Đoán xu hướng</h3><p>2 tình huống mô phỏng • Không giới hạn thời gian.</p><button onclick="startGame('trend')">Thử sức</button></div>
-<div class="game" id="game-wheel" style="grid-column:1/-1"><div class="emoji">🎁</div><h3>Vòng quay may mắn</h3><p id="wheelDescription">Vòng quay tự động mở khi hết 15 phút, kể cả khi chưa hoàn thành đủ 4 phần. Mỗi UID chỉ có một lượt quay.</p><button id="wheelButton" onclick="playWheel()" disabled>🔒 Chưa mở khóa</button></div>
+<div class="game" id="game-wheel" style="grid-column:1/-1"><div class="emoji">🎁</div><h3>Vòng quay may mắn</h3><p id="wheelDescription">Vòng quay tự động mở khi hết 15 phút riêng của bạn. Mỗi người chỉ có một lượt quay.</p><button id="wheelButton" onclick="playWheel()" disabled>🔒 Chưa mở khóa</button></div>
 </section>
 <section class="lower"><div class="panel" id="leaderboard"><h2>🏆 Bảng xếp hạng</h2><div id="ranks" class="muted">Chưa có thành viên. Hãy là người đầu tiên tham gia!</div></div><div class="panel"><h2>📌 Thể lệ tham gia</h2>
-<p class="muted">• Người chơi nhập tên và bấm Chơi ngay để đăng ký, sau đó chờ Admin bấm Bắt đầu.<br>• Chỉ khi Admin bắt đầu, tất cả người chơi mới được vào thi và đồng hồ 15 phút mới chạy.<br>• Người chơi được tự do chọn thứ tự 4 phần thi.<br>• Nhập môn: 4 câu, 60 giây/câu.<br>• Thử thách thời gian: 8 câu, 45 giây/câu.<br>• Đuổi hình bắt chữ và Đoán xu hướng: không giới hạn thời gian.<br>• Hoàn thành phần nào, phần đó khóa vĩnh viễn.<br>• Hết 15 phút, hệ thống tự động khóa phần thi và mở Vòng quay may mắn, kể cả khi chưa hoàn thành đủ 4 phần.<br>• Mỗi UID chỉ được quay một lần. Điểm vòng quay được cộng vào điểm thi để xếp hạng.</p>
+<p class="muted">• Người chơi nhập họ tên và số điện thoại, đồng hồ 15 phút bắt đầu riêng ngay khi bấm Chơi ngay.<br>• Mỗi thiết bị/trình duyệt có một lượt đăng ký; thông tin ban đầu được khóa và không thể đổi trên giao diện.<br>• Người chơi được tự do chọn thứ tự 4 phần thi.<br>• Nhập môn: 4 câu, 60 giây/câu.<br>• Thử thách thời gian: 8 câu, 45 giây/câu.<br>• Đuổi hình bắt chữ và Đoán xu hướng: không giới hạn thời gian.<br>• Hoàn thành phần nào, phần đó khóa vĩnh viễn.<br>• Hết 15 phút, hệ thống tự động khóa phần thi và mở Vòng quay may mắn, kể cả khi chưa hoàn thành đủ 4 phần.<br>• Mỗi UID chỉ được quay một lần. Điểm vòng quay được cộng vào điểm thi để xếp hạng.</p>
 <p class="note">Các trò chơi kiến thức chỉ phục vụ mục đích học tập, không phải khuyến nghị đầu tư hay tín hiệu giao dịch.</p></div></section>
 <section class="panel" id="answerReview" style="display:none;margin-top:16px"><h2>📖 Xem lại câu trả lời</h2><div id="reviewContent" class="muted">Admin chưa mở phần xem lại.</div></section>
-<details class="panel admin"><summary>⚙ Khu vực quản trị</summary><div class="adminbox"><p class="muted">Admin đăng nhập bằng tài khoản Firebase để theo dõi người chơi và tổng kết kết quả.</p><input id="adminEmail" type="email" placeholder="Email Admin Firebase"><input id="adminPassword" type="password" placeholder="Mật khẩu Admin Firebase"><button class="secondary" id="adminLoginBtn" onclick="adminLogin()">Đăng nhập quản trị bằng Firebase</button><button class="secondary" id="adminLogoutBtn" style="display:none" onclick="adminLogout()">Đăng xuất Admin</button><div id="adminStatus" class="muted">Chưa đăng nhập.</div><div class="panel" style="padding:14px;margin-top:8px"><h3 style="margin:0 0 8px;color:var(--gold2)">Theo dõi trò chơi</h3><div id="roundStatus" class="muted">Trò chơi và câu hỏi tự nạp khi mở website.</div><div class="admin-actions"><button onclick="adminStartGame()">▶ BẮT ĐẦU TRÒ CHƠI (15 PHÚT)</button><button class="secondary" onclick="previewAllQuestions()">👁 Xem trước toàn bộ câu hỏi</button></div><div id="publishStatus" class="muted">Bộ câu hỏi được cài sẵn; không cần mở quyền thủ công.</div><div id="participantList" class="muted">Danh sách người đăng ký sẽ hiển thị tại đây.</div><button class="secondary" onclick="lockApp()">⛔ Đóng ứng dụng cho tất cả người chơi</button><button class="secondary" onclick="reopenApp()">🔓 Mở lại ứng dụng (tạo lượt mới tự động)</button><button class="secondary" onclick="publishWinners()">🏆 Công bố người chiến thắng</button><button class="secondary" onclick="revealAnswers()">📖 Mở đáp án để người chơi xem lại</button></div><div class="panel" style="padding:14px;margin-top:8px"><h3 style="margin:0 0 8px;color:var(--gold2)">📚 Bộ câu hỏi cố định</h3><p class="muted">Bộ câu hỏi đã được thiết lập sẵn trong website. Admin có thể xem trước nhưng không thể thêm, sửa hoặc xóa câu hỏi.</p></div><button class="secondary" onclick="exportData()">Xuất bảng điểm (CSV)</button></div></details>
-<div class="footer">Người chơi nhập tên để tham gia. Hệ thống tự khởi tạo trò chơi và lưu điểm trên Firebase.<br>© QH ACADEMY • MINI GAME COMMUNITY</div></main>
+<details class="panel admin"><summary>⚙ Khu vực quản trị</summary><div class="adminbox"><p class="muted">Admin đăng nhập bằng tài khoản Firebase để theo dõi người chơi và tổng kết kết quả.</p><input id="adminEmail" type="email" placeholder="Email Admin Firebase"><input id="adminPassword" type="password" placeholder="Mật khẩu Admin Firebase"><button class="secondary" id="adminLoginBtn" onclick="adminLogin()">Đăng nhập quản trị bằng Firebase</button><button class="secondary" id="adminLogoutBtn" style="display:none" onclick="adminLogout()">Đăng xuất Admin</button><div id="adminStatus" class="muted">Chưa đăng nhập.</div><div class="panel" style="padding:14px;margin-top:8px"><h3 style="margin:0 0 8px;color:var(--gold2)">Theo dõi trò chơi</h3><div id="roundStatus" class="muted">Trò chơi và câu hỏi tự nạp khi mở website.</div><div class="admin-actions"><span class="muted">Mỗi người chơi tự bắt đầu lượt 15 phút khi đăng ký.</span><button class="secondary" onclick="previewAllQuestions()">👁 Xem trước toàn bộ câu hỏi</button></div><div id="publishStatus" class="muted">Bộ câu hỏi được cài sẵn; không cần mở quyền thủ công.</div><div id="participantList" class="muted">Danh sách người đăng ký sẽ hiển thị tại đây.</div><button class="secondary" onclick="lockApp()">⛔ Đóng ứng dụng cho tất cả người chơi</button><button class="secondary" onclick="reopenApp()">🔓 Mở lại ứng dụng (tạo lượt mới tự động)</button><button class="secondary" onclick="publishWinners()">🏆 Công bố người chiến thắng</button><button class="secondary" onclick="revealAnswers()">📖 Mở đáp án để người chơi xem lại</button></div><div class="panel" style="padding:14px;margin-top:8px"><h3 style="margin:0 0 8px;color:var(--gold2)">📚 Bộ câu hỏi cố định</h3><p class="muted">Bộ câu hỏi đã được thiết lập sẵn trong website. Admin có thể xem trước nhưng không thể thêm, sửa hoặc xóa câu hỏi.</p></div><button class="secondary" onclick="exportData()">Xuất bảng điểm (CSV)</button></div></details>
+<div class="footer">Người chơi đăng ký một lần trên mỗi trình duyệt. Hệ thống lưu lượt chơi và điểm trên Firebase.<br>© QH ACADEMY • MINI GAME COMMUNITY</div></main>
 <div id="closedOverlay" style="display:none;position:fixed;inset:0;z-index:30;background:#081225f5;align-items:center;justify-content:center;text-align:center;padding:24px"><div><div style="font-size:60px">🔒</div><h1 style="color:var(--gold2)">MINI GAME ĐÃ KẾT THÚC</h1><p class="muted">QH Academy cảm ơn bạn đã tham gia. Ứng dụng hiện đã được Admin đóng.</p></div></div>
 <div id="winnerOverlay" style="display:none;position:fixed;inset:0;z-index:20;background:#061126f2;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden"><canvas id="fireworks" style="position:absolute;inset:0;width:100%;height:100%"></canvas><div style="position:relative;z-index:2;max-width:800px"><div style="font-size:64px">🏆</div><div style="letter-spacing:4px;color:var(--gold);font-weight:800">QH ACADEMY • VINH DANH</div><h1 style="font-size:clamp(32px,7vw,64px);color:#f5dfa5;margin:12px 0">CHÚC MỪNG NGƯỜI CHIẾN THẮNG!</h1><div id="winnerNames" style="font-size:clamp(24px,5vw,42px);font-weight:900"></div><button style="margin-top:24px" onclick="document.getElementById('winnerOverlay').style.display='none'">Đóng</button></div></div>
 <div class="modal" id="questionPreviewModal"><div class="dialog"><button class="close" onclick="document.getElementById('questionPreviewModal').classList.remove('show')">Đóng ✕</button><h2>👁 Xem trước bộ câu hỏi</h2><div id="questionPreviewContent"></div></div></div>
@@ -107,8 +107,8 @@ function clearTimer(){if(questionTimer)clearInterval(questionTimer);questionTime
 function pauseGame(){clearTimer();document.getElementById("modal").classList.remove("show");render();}
 function startGame(mode){
  if(!ready())return;
- if(roundMeta.status==="registration"){alert("Bạn đã đăng ký. Vui lòng chờ Admin kiểm tra danh sách và bấm BẮT ĐẦU.");return;}
- if(roundMeta.status!=="active"||roundMeta.locked||Date.now()>=Number(roundMeta.deadline||0)){alert("Thời gian thi đã kết thúc hoặc ứng dụng đã đóng.");return;}
+ if(roundMeta.locked||roundMeta.status==="closed"){alert("Mini Game đã được Admin đóng.");return;}
+ if(!player.startedAt||isPlayerExpired()){finishPlayerExam();alert("Thời gian 15 phút của bạn đã kết thúc.");return;}
  if(!GAME_META[mode])return;
  if(gameDone(mode)){alert("Bạn đã hoàn thành phần chơi này. Phần này đã khóa và không thể chơi lại.");return;}
  activeMode=mode;
@@ -136,7 +136,7 @@ function showQuestion(){
 }
 function submitAnswer(i){if(answerBusy)return;clearTimer();recordAnswer(i,false);}
 async function recordAnswer(selected,timedOut){
- if(roundMeta.locked||roundMeta.status!=="active"||Date.now()>=Number(roundMeta.deadline||0)){clearTimer();document.getElementById("modal").classList.remove("show");render();alert("Ứng dụng đã đóng hoặc thời gian thi đã kết thúc. Câu trả lời không thể tiếp tục ghi nhận.");return;}
+ if(roundMeta.locked||roundMeta.status==="closed"||isPlayerExpired()){clearTimer();document.getElementById("modal").classList.remove("show");if(isPlayerExpired())await finishPlayerExam();render();alert("Ứng dụng đã đóng hoặc 15 phút của bạn đã kết thúc. Câu trả lời không thể tiếp tục ghi nhận.");return;}
  if(answerBusy)return;answerBusy=true;
  const meta=GAME_META[activeMode],g=player.games[activeMode],q=meta.questions[questionIndex];
  if(!q)return;
@@ -167,11 +167,14 @@ async function completeGame(){
  if(allDone())msg.textContent+=" Bạn đã hoàn thành đủ 4/4 phần. Hãy chờ hết 15 phút để vòng quay mở.";
 }
 // ===== TRÒ CHƠI TỰ ĐỘNG / LƯU KẾT QUẢ THEO LƯỢT =====
-let activeRoundId="", roundPlayers={}, roundMeta={}, roundListener=null, roundControlListener=null, fireworksFrame=null, roundClock=null;
+let activeRoundId="", roundPlayers={}, roundPrivatePlayers={}, roundMeta={}, roundListener=null, roundPrivateListener=null, roundSelfListener=null, roundControlListener=null, fireworksFrame=null, roundClock=null;
 const roundRoot=()=>activeRoundId?firebaseDB.ref("rounds/"+activeRoundId):null;
-function roundPlayerRef(uid=currentUid){return roundRoot().child("players/"+uid);}
+// Dữ liệu chi tiết (câu trả lời, tiến trình) chỉ nằm trong privatePlayers.
+function roundPlayerRef(uid=currentUid){return roundRoot().child("privatePlayers/"+uid);}
+function roundPublicRef(uid=currentUid){return roundRoot().child("publicPlayers/"+uid);}
+function publicSummary(p){return {uid:currentUid,name:currentName,points:calculatedTotal(p),examPoints:calculatedExamScore(p),plays:completedCount(),wheelResult:Number(p?.wheel?.result||0),wheelUsed:!!p?.wheel?.used,gameStatus:{quiz:!!p?.games?.quiz?.done,speed:!!p?.games?.speed?.done,picture:!!p?.games?.picture?.done,trend:!!p?.games?.trend?.done},updatedAt:firebase.database.ServerValue.TIMESTAMP};}
 function scoreFor(p){return Number(p?.points||0);}
-function examScoreFor(p){return ["quiz","speed","picture","trend"].reduce((n,k)=>n+Number(p?.games?.[k]?.score||0),0);}
+function examScoreFor(p){return Number(p?.examPoints ?? ["quiz","speed","picture","trend"].reduce((n,k)=>n+Number(p?.games?.[k]?.score||0),0));}
 // Xếp hạng: tổng điểm (điểm thi + điểm vòng quay) giảm dần; nếu tổng điểm bằng nhau thì ưu tiên điểm thi cao hơn. Chỉ đồng hạng khi cả tổng điểm và điểm thi đều bằng nhau.
 function comparePlayers(a,b){
  const totalDiff=scoreFor(b)-scoreFor(a);
@@ -193,8 +196,8 @@ function rankRows(){
 async function createAutoRound(forceNew=false){
  const id = "QH-" + Date.now() + "-" + Math.random().toString(36).slice(2,7);
  const initialQuestions = {quiz:quizQuestions,speed:speedQuestions,picture:pictureQuestions,trend:trendQuestions};
- const meta = {id,status:"registration",published:true,locked:false,answersOpen:false,autoStart:true,appVersion:"qh-auto-v3"};
- await firebaseDB.ref("rounds/"+id).set({id,status:"registration",published:true,locked:false,questions:initialQuestions,players:{},createdAt:firebase.database.ServerValue.TIMESTAMP,autoCreated:true});
+ const meta = {id,status:"registration",published:true,locked:false,answersOpen:false,autoStart:true,appVersion:"qh-private-v6"};
+ await firebaseDB.ref("rounds/"+id).set({id,status:"registration",published:true,locked:false,questions:initialQuestions,publicPlayers:{},privatePlayers:{},createdAt:firebase.database.ServerValue.TIMESTAMP,autoCreated:true});
  if(forceNew){
   await firebaseDB.ref("settings/currentRound").set(meta);
  }else{
@@ -219,35 +222,46 @@ function syncAppGate(){
  gate.style.display=(isClosed&&!adminMode)?"flex":"none";
  if(isClosed){clearTimer();if(roundClock){clearInterval(roundClock);roundClock=null;}const modal=document.getElementById("modal");if(modal)modal.classList.remove("show");}
 }
-async function loadRound(){
+async function loadRoundInner(){
  let snap=await firebaseDB.ref("settings/currentRound").once("value");
  let v=snap.val()||{};
- if(!v.id){await createAutoRound(false);snap=await firebaseDB.ref("settings/currentRound").once("value");v=snap.val()||{};}
- else if(v.appVersion!=="qh-auto-v3"){await createAutoRound(true);snap=await firebaseDB.ref("settings/currentRound").once("value");v=snap.val()||{};}
+ if(!v.id){if(!adminMode)throw new Error("Admin cần đăng nhập và mở lại ứng dụng một lần để khởi tạo phiên mới.");await createAutoRound(false);snap=await firebaseDB.ref("settings/currentRound").once("value");v=snap.val()||{};}
+ else if(v.appVersion!=="qh-private-v6"){if(!adminMode)throw new Error("Phiên chơi cần được Admin cập nhật. Admin hãy đăng nhập để tạo phiên mới; lịch sử cũ vẫn được giữ.");await createAutoRound(true);snap=await firebaseDB.ref("settings/currentRound").once("value");v=snap.val()||{};}
  activeRoundId=v.id||"";roundMeta=v;
  if(activeRoundId){
-  const qRef=roundRoot().child("questions"),qSnap=await qRef.once("value"),saved=qSnap.val();
   const required={quiz:quizQuestions,speed:speedQuestions,picture:pictureQuestions,trend:trendQuestions};
-  const complete=saved&&Object.keys(required).every(k=>Array.isArray(saved[k])&&saved[k].length===required[k].length);
-  if(!complete){await qRef.set(required);applyRoundQuestions(required);}else applyRoundQuestions(saved);
+  applyRoundQuestions(required);
  }
- if(roundListener){roundListener.off();roundListener=null;}if(roundControlListener){roundControlListener.off();roundControlListener=null;}roundPlayers={};
+ if(roundListener){roundListener.off();roundListener=null;}if(roundPrivateListener){roundPrivateListener.off();roundPrivateListener=null;}if(roundSelfListener){roundSelfListener.off();roundSelfListener=null;}if(roundControlListener){roundControlListener.off();roundControlListener=null;}roundPlayers={};roundPrivatePlayers={};
  roundControlListener=firebaseDB.ref("settings/currentRound");
  roundControlListener.on("value",live=>{
   const next=live.val()||{};
-  if(next.id===activeRoundId){
-   roundMeta=next;
-   syncAppGate();
-   if(next.status==="active"&&!next.locked&&!roundClock)roundClock=setInterval(updateCountdown,500);
-   if((next.status!=="active"||next.locked)&&roundClock){clearInterval(roundClock);roundClock=null;}
-   render();
-  }
+  if(next.id===activeRoundId){roundMeta=next;syncAppGate();if(next.locked&&roundClock){clearInterval(roundClock);roundClock=null;}render();if(next.answersOpen)renderAnswerReview();}
  });
- if(activeRoundId){roundListener=roundRoot().child("players");roundListener.on("value",ss=>{roundPlayers=ss.val()||{};render();if(roundMeta.answersOpen)renderAnswerReview();});}
- if(roundMeta.status==="active"&&!roundMeta.locked&&!roundClock)roundClock=setInterval(updateCountdown,500);
+ if(activeRoundId){
+  // Bảng xếp hạng chỉ đọc dữ liệu công khai đã lọc, không có số điện thoại/câu trả lời.
+  roundListener=roundRoot().child("publicPlayers");
+  roundListener.on("value",ss=>{roundPlayers=ss.val()||{};render();});
+  if(adminMode){
+   roundPrivateListener=roundRoot().child("privatePlayers");
+   roundPrivateListener.on("value",ss=>{roundPrivatePlayers=ss.val()||{};if(roundMeta.answersOpen)renderAnswerReview();});
+  } else if(currentUid){
+   roundSelfListener=roundPlayerRef(currentUid);
+   roundSelfListener.on("value",ss=>{if(ss.exists()){const saved=ss.val();player={...freshPlayer(currentUid,currentName),...saved};if(player.startedAt&&!roundClock)roundClock=setInterval(updateCountdown,500);render();if(roundMeta.answersOpen)renderAnswerReview();}});
+  }
+ }
+ if(player&&player.startedAt&&!roundMeta.locked&&!roundClock)roundClock=setInterval(updateCountdown,500);
  syncAppGate();updateRoundStatus();
 }
+let loadRoundPromise=null;
+async function loadRound(){
+ if(loadRoundPromise)return loadRoundPromise;
+ loadRoundPromise=loadRoundInner();
+ try{return await loadRoundPromise;}finally{loadRoundPromise=null;}
+}
 async function adminStartGame(){
+ alert("Không cần Admin bắt đầu. Mỗi người chơi tự chạy đồng hồ 15 phút khi đăng ký.");
+ return;
  try{
  if(!adminMode||!firebaseAuth.currentUser||firebaseAuth.currentUser.uid!==ADMIN_UID){alert("Chỉ Admin được phép bắt đầu trò chơi.");return;}
  if(!activeRoundId){alert("Chưa có phiên đăng ký.");return;}
@@ -273,45 +287,135 @@ async function adminStartGame(){
  alert("Đã bắt đầu trò chơi cho tất cả "+registered.length+" người tham gia. Đồng hồ 15 phút đã chạy.");
  }catch(e){console.error(e);alert("Không thể bắt đầu trò chơi: "+(e.message||e.code||e));}
 }
-function updateRoundStatus(){const el=document.getElementById("roundStatus");const people=Object.values(roundPlayers||{}).filter(p=>p&&p.uid);const phase=roundMeta.status==="registration"?"ĐANG CHỜ ADMIN BẮT ĐẦU":(roundMeta.status==="active"?"ĐANG THI":(roundMeta.status==="wheel"?"ĐANG VÒNG QUAY":(roundMeta.status==="closed"?"ĐÃ ĐÓNG":"CHƯA CÓ")));if(el)el.textContent=!activeRoundId?"Chưa có phiên đăng ký.":("Phiên: "+activeRoundId+" • "+phase+" • Số người đăng ký: "+people.length+(roundMeta.answersOpen?" • Đã mở đáp án":""));const list=document.getElementById("participantList");if(list)list.innerHTML='<b>Danh sách đăng ký ('+people.length+')</b>'+ (people.length?people.map((p,i)=>'<div class="rank"><span>'+(i+1)+'. '+esc(p.name||"Chưa có tên")+'</span><span class="muted">'+(p.uid===currentUid?'Bạn đã đăng ký':'Đã đăng ký')+'</span></div>').join(""):'<p class="muted">Chưa có người đăng ký.</p>');updateCountdown();const ps=document.getElementById("publishStatus");if(ps)ps.textContent=roundMeta.locked?"Ứng dụng đã đóng toàn hệ thống.":(roundMeta.status==="registration"?"Đang nhận đăng ký • Admin kiểm tra danh sách rồi bấm Bắt đầu.":(roundMeta.status==="active"?"Đang thi • Đồng hồ 15 phút đã chạy.":(roundMeta.status==="wheel"?"Đã hết giờ • Vòng quay may mắn đang mở.":"Phiên đã kết thúc.")));}
+let adminPhoneCache={};let adminPhoneLoadBusy=false;
+async function loadAdminPhoneDirectory(){
+ if(!adminMode||adminPhoneLoadBusy)return;
+ adminPhoneLoadBusy=true;
+ try{const snap=await firebaseDB.ref("privateProfiles").once("value");adminPhoneCache=snap.val()||{};updateRoundStatus();}
+ catch(e){console.warn("Không tải được danh bạ riêng tư:",e);}
+ finally{adminPhoneLoadBusy=false;}
+}
+function updateRoundStatus(){const el=document.getElementById("roundStatus");const people=Object.values(roundPlayers||{}).filter(p=>p&&p.uid);const phase=roundMeta.status==="closed"?"ĐÃ ĐÓNG":"MỖI NGƯỜI CHƠI TỰ BẮT ĐẦU 15 PHÚT";if(el)el.textContent=!activeRoundId?"Chưa có phiên đăng ký.":("Phiên: "+activeRoundId+" • "+phase+" • Số người đăng ký: "+people.length+(roundMeta.answersOpen?" • Đã mở đáp án":""));const list=document.getElementById("participantList");if(list)list.innerHTML='<b>Danh sách đăng ký ('+people.length+')</b>'+ (people.length?people.map((p,i)=>'<div class="rank"><span>'+(i+1)+'. '+esc(p.name||"Chưa có tên")+(adminMode&&adminPhoneCache[p.uid]?' <small class="muted">• '+esc(adminPhoneCache[p.uid].phone||'')+'</small>':'')+'</span><span class="muted">'+(p.uid===currentUid?'Bạn đã đăng ký':'Đã đăng ký')+'</span></div>').join(""):'<p class="muted">Chưa có người đăng ký.</p>');updateCountdown();const ps=document.getElementById("publishStatus");if(ps)ps.textContent=roundMeta.locked?"Ứng dụng đã đóng toàn hệ thống.":(roundMeta.status==="registration"?"Mỗi người chơi tự bắt đầu 15 phút khi đăng ký.":(roundMeta.status==="active"?"Đang thi • Đồng hồ 15 phút đã chạy.":(roundMeta.status==="wheel"?"Đã hết giờ • Vòng quay may mắn đang mở.":"Phiên đã kết thúc.")));}
 function updateCountdown(){
  const el=document.getElementById("roundCountdown");if(!el)return;
  if(roundMeta.locked||roundMeta.status==="closed"){el.textContent="Ứng dụng đã được Admin đóng";return;}
- if(roundMeta.status==="registration")el.textContent="Đang chờ Admin bắt đầu • Chưa tính giờ";
- else if(roundMeta.status==="active"&&roundMeta.deadline){const left=Math.max(0,Math.ceil((Number(roundMeta.deadline)-Date.now())/1000));el.textContent="Thời gian còn lại: "+String(Math.floor(left/60)).padStart(2,'0')+":"+String(left%60).padStart(2,'0');if(left<=0)finishExamPeriod();}
- else if(roundMeta.status==="wheel")el.textContent="Đã hết 15 phút • Vòng quay may mắn đang mở";
- else el.textContent="Chưa bắt đầu";
+ if(!player||!player.startedAt){el.textContent="Chưa bắt đầu lượt chơi";return;}
+ if(isPlayerExpired()){el.textContent="Đã hết 15 phút • Vòng quay may mắn đã mở";finishPlayerExam();return;}
+ const left=Math.max(0,Math.ceil((Number(player.deadline)-Date.now())/1000));
+ el.textContent="Thời gian riêng của bạn: "+String(Math.floor(left/60)).padStart(2,'0')+":"+String(left%60).padStart(2,'0');
 }
-async function finishExamPeriod(){if(!activeRoundId||roundMeta.status!=="active"||!roundMeta.deadline||Date.now()<Number(roundMeta.deadline))return;try{await firebaseDB.ref("settings/currentRound").transaction(v=>{if(!v||v.id!==activeRoundId||v.status!=="active")return;return {...v,status:"wheel",examEndedAt:firebase.database.ServerValue.TIMESTAMP};});await roundRoot().update({status:"wheel",examEndedAt:firebase.database.ServerValue.TIMESTAMP});roundMeta.status="wheel";clearInterval(roundClock);clearTimer();document.getElementById("modal").classList.remove("show");document.getElementById("welcome").textContent="Đã hết 15 phút. Bốn trò chơi đã đóng và vòng quay may mắn bắt đầu!";render();}catch(e){console.error(e);}}
+function isPlayerExpired(){
+ return !!(player && player.startedAt && player.deadline && Date.now() >= Number(player.deadline));
+}
+function calculatedExamScore(p=player){
+ return ["quiz","speed","picture","trend"].reduce((n,k)=>n+Number(p?.games?.[k]?.score||0),0);
+}
+function calculatedTotal(p=player){
+ return calculatedExamScore(p)+Number(p?.wheel?.result||0);
+}
 async function join(){
  const name=document.getElementById("playerName").value.trim();
- if(!name){alert("Bạn hãy nhập tên trước nhé!");return;}
+ const phone=document.getElementById("playerPhone").value.trim().replace(/[^\d+]/g,"");
+ if(!name){alert("Bạn hãy nhập họ tên trước nhé!");return;}
+ if(!/^\+?\d{9,15}$/.test(phone)){alert("Số điện thoại chưa hợp lệ. Bạn hãy kiểm tra lại nhé!");return;}
+ const btn=document.getElementById("joinBtn");btn.disabled=true;
  try{
   await loadRound();
-  if(roundMeta.locked||roundMeta.status==="closed")throw new Error("Mini Game đã được Admin đóng. Cảm ơn bạn đã quan tâm!");
-  if(roundMeta.status!=="registration")throw new Error(roundMeta.status==="active"?"Trò chơi đã bắt đầu. Hệ thống không nhận đăng ký mới.":"Phiên đăng ký đã kết thúc.");
-  if(Object.values(GAME_META).some(m=>!m.questions.length))applyRoundQuestions({quiz:quizQuestions,speed:speedQuestions,picture:pictureQuestions,trend:trendQuestions});
-  if(firebaseAuth.currentUser)await firebaseAuth.signOut();
-  const cred=await firebaseAuth.signInAnonymously();firebaseUser=cred.user;currentUid=cred.user.uid;currentName=name;
-  player=freshPlayer(currentUid,name);player.roundId=activeRoundId;
-  await roundPlayerRef(currentUid).set({...player,createdAt:firebase.database.ServerValue.TIMESTAMP,updatedAt:firebase.database.ServerValue.TIMESTAMP});
-  cachePlayer();document.getElementById("welcome").textContent="Xin chào "+name+"! Bạn đã đăng ký thành công. Vui lòng chờ Admin kiểm tra danh sách và bấm BẮT ĐẦU. Bạn chưa thể vào trò chơi lúc này.";render();
+  if(roundMeta.locked||roundMeta.status==="closed")throw new Error("Mini Game đã được Admin đóng.");
+  if(firebaseAuth.currentUser && firebaseAuth.currentUser.uid===ADMIN_UID)throw new Error("Admin hãy đăng xuất tài khoản quản trị trước khi đăng ký với tư cách người chơi.");
+  let user=firebaseAuth.currentUser;
+  if(!user){const cred=await firebaseAuth.signInAnonymously();user=cred.user;}
+  firebaseUser=user;currentUid=user.uid;
+  const profileRef=firebaseDB.ref("privateProfiles/"+currentUid);
+  const profileSnap=await profileRef.once("value");
+  let profile=profileSnap.val();
+  if(profile){
+    currentName=profile.name;
+    document.getElementById("playerName").value=profile.name||"";
+    document.getElementById("playerPhone").value=profile.phone||"";
+    document.getElementById("playerName").disabled=true;
+    document.getElementById("playerPhone").disabled=true;
+    const existing=await roundPlayerRef(currentUid).once("value");
+    if(existing.exists()){
+      player={...freshPlayer(currentUid,profile.name),...existing.val()};
+      render();alert("Thiết bị/trình duyệt này đã đăng ký trước đó. Hệ thống đã khôi phục lượt chơi cũ, không tạo lượt mới.");return;
+    }
+    // Hồ sơ cá nhân được giữ qua các đợt; chỉ tạo trạng thái thi mới cho phiên hiện tại.
+    const now=Date.now();
+    player={...freshPlayer(currentUid,profile.name),roundId:activeRoundId,startedAt:now,deadline:now+15*60*1000,examEnded:false};
+    const tx=await roundPlayerRef(currentUid).transaction(old=>old||{...player,createdAt:firebase.database.ServerValue.TIMESTAMP,updatedAt:firebase.database.ServerValue.TIMESTAMP});
+    if(!tx.committed&&tx.snapshot.exists())player={...freshPlayer(currentUid,profile.name),...tx.snapshot.val()};
+    currentName=profile.name||player.name;
+    await savePlayer();
+    if(!roundClock)roundClock=setInterval(updateCountdown,500);
+    document.getElementById("welcome").textContent="Xin chào "+currentName+"! Đồng hồ 15 phút của bạn đã bắt đầu. Bạn có thể chọn 4 phần thi theo thứ tự bất kỳ.";
+    render();return;
+  }
+  // A profile is created once. Firebase Rules must reject later player-side edits.
+  const profileData={name,phone,createdAt:firebase.database.ServerValue.TIMESTAMP};
+  const profileTx=await profileRef.transaction(old=>old||profileData);
+  if(!profileTx.committed && profileTx.snapshot.exists()){
+    profile=profileTx.snapshot.val();
+    currentName=profile.name;
+  }else{profile=profileTx.snapshot.val();currentName=name;}
+  document.getElementById("playerName").value=currentName;
+  document.getElementById("playerPhone").value=profile.phone||phone;
+  document.getElementById("playerName").disabled=true;
+  document.getElementById("playerPhone").disabled=true;
+  const existing=await roundPlayerRef(currentUid).once("value");
+  if(existing.exists()){
+    player={...freshPlayer(currentUid,currentName),...existing.val()};
+  }else{
+    const now=Date.now();
+    player={...freshPlayer(currentUid,currentName),roundId:activeRoundId,startedAt:now,deadline:now+15*60*1000,examEnded:false};
+    const tx=await roundPlayerRef(currentUid).transaction(old=>old||{...player,createdAt:firebase.database.ServerValue.TIMESTAMP,updatedAt:firebase.database.ServerValue.TIMESTAMP});
+    if(!tx.committed && tx.snapshot.exists())player={...freshPlayer(currentUid,currentName),...tx.snapshot.val()};
+  }
+  currentName=player.name||currentName;
+  cachePlayer();
+  await savePlayer();
+  if(!roundClock)roundClock=setInterval(updateCountdown,500);
+  document.getElementById("welcome").textContent="Xin chào "+currentName+"! Đồng hồ 15 phút của bạn đã bắt đầu. Bạn có thể chọn 4 phần thi theo thứ tự bất kỳ.";
+  render();
  }catch(e){alert(e.message||e.code||e);console.error(e);}
+ finally{btn.disabled=false;}
 }
-async function savePlayer(){if(!currentUid||!player||!activeRoundId)return;cachePlayer();await roundPlayerRef().update({uid:currentUid,name:currentName,points:Number(player.points||0),plays:Number(player.plays||0),games:player.games,wheel:player.wheel,updatedAt:firebase.database.ServerValue.TIMESTAMP});}
+async function savePlayer(){
+ if(!currentUid||!player||!activeRoundId)return;
+ player.points=calculatedTotal(player);
+ player.plays=completedCount();
+ cachePlayer();
+ await roundPlayerRef().update({
+  uid:currentUid,name:currentName,points:Number(player.points||0),
+  examPoints:calculatedExamScore(player),plays:Number(player.plays||0),
+  games:player.games,wheel:player.wheel,startedAt:player.startedAt||null,
+  deadline:player.deadline||null,examEnded:!!player.examEnded,
+  updatedAt:firebase.database.ServerValue.TIMESTAMP
+ });
+ await roundPublicRef().update(publicSummary(player));
+}
+async function finishPlayerExam(){
+ if(!player||player.examEnded||!player.startedAt)return;
+ if(!isPlayerExpired())return;
+ player.examEnded=true;
+ clearTimer();
+ const modal=document.getElementById("modal");if(modal)modal.classList.remove("show");
+ try{await savePlayer();}catch(e){console.error("Không thể lưu trạng thái hết giờ:",e);}
+ render();
+}
 function render(){
  const p=player;
- if(p){const w=document.getElementById("welcome");if(w){if(roundMeta.status==="registration")w.textContent="Xin chào "+(p.name||currentName)+"! Bạn đã đăng ký thành công. Vui lòng chờ Admin bấm BẮT ĐẦU.";else if(roundMeta.status==="active")w.textContent="🎉 Trò chơi đã bắt đầu! Bạn có thể tham gia 4 thử thách trong thời gian còn lại.";else if(roundMeta.status==="wheel")w.textContent="Đã hết 15 phút. Vòng quay may mắn đang mở!";else if(roundMeta.status==="closed"||roundMeta.locked)w.textContent="Mini Game QH Academy đã kết thúc. Cảm ơn bạn đã tham gia!";}}
+ if(p){const w=document.getElementById("welcome");if(w){if(roundMeta.status==="closed"||roundMeta.locked)w.textContent="Mini Game QH Academy đã được Admin đóng. Cảm ơn bạn đã tham gia.";else if(!p.startedAt)w.textContent="Hồ sơ đã đăng ký.";else if(isPlayerExpired())w.textContent="Đã hết 15 phút. Bốn phần thi đã khóa; vòng quay may mắn đang mở.";else w.textContent="🎉 Lượt chơi của bạn đang diễn ra. Hãy hoàn thành 4 thử thách trước khi hết giờ.";}}
  document.getElementById("myPoints").textContent=p?Number(p.points||0):0;document.getElementById("myPlays").textContent=p?completedCount()+"/4":"0/4";
- const cards={quiz:"game-quiz",speed:"game-speed",picture:"game-picture",trend:"game-trend"};Object.entries(cards).forEach(([k,id])=>{const el=document.getElementById(id),btn=el.querySelector("button"),done=gameDone(k);el.classList.toggle("done",done);btn.disabled=!p||done||roundMeta.status!=="active"||roundMeta.locked||Date.now()>=Number(roundMeta.deadline||0)||!GAME_META[k].questions.length;btn.textContent=done?"✓ Đã hoàn thành":(roundMeta.status==="registration"?"Chờ Admin bắt đầu":(p&&p.games[k].index>0?"Tiếp tục phần chơi":"Bắt đầu"));});
- const canSpin=!!p&&roundMeta.status==="wheel"&&!p.wheel.used&&!roundMeta.locked;const wb=document.getElementById("wheelButton");wb.disabled=!canSpin;wb.textContent=p&&p.wheel.used?"✓ Đã sử dụng lượt quay":(canSpin?"🎡 Quay may mắn":"🔒 Chưa mở khóa");document.getElementById("wheelDescription").textContent=!p?"Đăng nhập để bắt đầu.":(p.wheel.used?"Bạn đã quay một lần. Kết quả: "+p.wheel.result+" điểm.":(roundMeta.status==="wheel"?"Thời gian thi đã kết thúc. Vòng quay may mắn đã mở!":(roundMeta.status==="wheel"?"Hết 15 phút. Vòng quay may mắn đã mở!":(allDone()?"Bạn đã hoàn thành đủ 4/4 phần. Hãy chờ hết giờ để mở vòng quay.":"Đã hoàn thành "+completedCount()+"/4 phần."))));
+ const cards={quiz:"game-quiz",speed:"game-speed",picture:"game-picture",trend:"game-trend"};Object.entries(cards).forEach(([k,id])=>{const el=document.getElementById(id),btn=el.querySelector("button"),done=gameDone(k);el.classList.toggle("done",done);btn.disabled=!p||!p.startedAt||done||roundMeta.locked||roundMeta.status==="closed"||isPlayerExpired()||!GAME_META[k].questions.length;btn.textContent=done?"✓ Đã hoàn thành":(p&&p.games[k].index>0?"Tiếp tục phần chơi":"Bắt đầu");});
+ const canSpin=!!p&&!!p.startedAt&&isPlayerExpired()&&!p.wheel.used&&!roundMeta.locked&&roundMeta.status!=="closed";const wb=document.getElementById("wheelButton");wb.disabled=!canSpin;wb.textContent=p&&p.wheel.used?"✓ Đã sử dụng lượt quay":(canSpin?"🎡 Quay may mắn":"🔒 Chưa mở khóa");document.getElementById("wheelDescription").textContent=!p?"Đăng nhập để bắt đầu.":(p.wheel.used?"Bạn đã quay một lần. Kết quả: "+p.wheel.result+" điểm.":(isPlayerExpired()?"Thời gian thi đã kết thúc. Vòng quay may mắn đã mở!":(allDone()?"Bạn đã hoàn thành đủ 4/4 phần. Hãy chờ hết 15 phút để mở vòng quay.":"Đã hoàn thành "+completedCount()+"/4 phần.")));
  const rows=rankRows();document.getElementById("ranks").innerHTML=rows.length?rows.map(x=>'<div class="rank"><span>'+(["🥇","🥈","🥉"][Math.min(x.rank-1,2)]||"⭐")+' '+esc(x.name||"Thành viên")+'</span><strong>Hạng '+x.rank+'</strong></div>').join(""):'<span class="muted">Chưa có thành viên tham gia đợt này.</span>';
  document.getElementById("myRank").textContent=p?(rows.find(x=>x.uid===currentUid)?.rank||"—"):"—";updateRoundStatus();if(roundMeta.answersOpen)renderAnswerReview();
 }
 async function playWheel(){
- if(!ready()||roundMeta.status!=="wheel"||roundMeta.locked)return;if(player.wheel.used){alert("UID này đã quay rồi.");return;}
+ if(!ready()||!isPlayerExpired()||roundMeta.locked||roundMeta.status==="closed")return;if(player.wheel.used){alert("UID này đã quay rồi.");return;}
  const result=Math.floor(Math.random()*11);try{const ref=roundPlayerRef().child("wheel");const tx=await ref.transaction(old=>{old=old||{used:false};if(old.used)return;return {used:true,result,spunAt:firebase.database.ServerValue.TIMESTAMP};});if(!tx.committed){alert("UID này đã sử dụng lượt quay.");return;}
- player.wheel=tx.snapshot.val();player.points=Number(player.points||0)+result;await savePlayer();openModal("🎁 VÒNG QUAY MAY MẮN",`<div class="wheel">🎡</div><p style="text-align:center">Bạn nhận được <b class="gold">${result} điểm</b>.</p><p class="muted" style="text-align:center">Điểm đã được cộng vào bảng xếp hạng của đợt này.</p><button style="width:100%" onclick="pauseGame()">Về trang chủ</button>`);
+ player.wheel=tx.snapshot.val();player.points=calculatedTotal(player);await savePlayer();openModal("🎁 VÒNG QUAY MAY MẮN",`<div class="wheel">🎡</div><p style="text-align:center">Bạn nhận được <b class="gold">${result} điểm</b>.</p><p class="muted" style="text-align:center">Điểm đã được cộng vào bảng xếp hạng của đợt này.</p><button style="width:100%" onclick="pauseGame()">Về trang chủ</button>`);
  }catch(e){alert("Không thể ghi nhận vòng quay: "+(e.message||e.code));}}
 async function adminLogin(){
  const email=document.getElementById("adminEmail").value.trim(),password=document.getElementById("adminPassword").value;
@@ -320,7 +424,7 @@ async function adminLogin(){
   await firebaseAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
   const cred=await firebaseAuth.signInWithEmailAndPassword(email,password);
   if(cred.user.uid!==ADMIN_UID){await firebaseAuth.signOut();throw new Error("Tài khoản không phải UID Admin được cấp quyền.");}
-  firebaseUser=cred.user;adminMode=true;await loadRound();updateAdminSessionUI();
+  firebaseUser=cred.user;adminMode=true;await loadRound();await loadAdminPhoneDirectory();updateAdminSessionUI();
   alert("Đăng nhập quản trị thành công. Trình duyệt sẽ ghi nhớ phiên Admin cho đến khi bạn đăng xuất (nếu phiên Firebase còn hiệu lực).");
  }catch(e){alert("Đăng nhập thất bại: "+(e.message||e.code||e));}
 }
@@ -329,7 +433,7 @@ function updateAdminSessionUI(){
  if(status)status.innerHTML=adminMode?'<span class="admin-status">Admin đã đăng nhập và được ghi nhớ trên trình duyệt.</span>':'Chưa đăng nhập.';
  if(login)login.style.display=adminMode?'none':'inline-block';if(logout)logout.style.display=adminMode?'inline-block':'none';
  syncAppGate();
- const ps=document.getElementById('publishStatus');if(ps)ps.textContent=roundMeta.locked?'Ứng dụng đã đóng toàn hệ thống.':(roundMeta.status==='active'?'Đang diễn ra • Đồng hồ 15 phút đã chạy.':(roundMeta.status==='wheel'?'Đã hết giờ • Vòng quay đang mở.':'Đang nhận đăng ký • Admin kiểm tra số người rồi bấm Bắt đầu.'));
+ const ps=document.getElementById('publishStatus');if(ps)ps.textContent=roundMeta.locked?'Ứng dụng đã đóng toàn hệ thống.':(roundMeta.status==='closed'?'Ứng dụng đã đóng toàn hệ thống.':'Mỗi người chơi tự bắt đầu lượt 15 phút khi đăng ký.');
 }
 async function adminLogout(){
  try{await firebaseAuth.signOut();firebaseUser=null;adminMode=false;updateAdminSessionUI();alert('Đã đăng xuất Admin.');}
@@ -340,7 +444,25 @@ async function adminLogout(){
 async function publishWinners(){if(!adminMode){alert("Admin cần đăng nhập trước.");return;}if(!activeRoundId||roundMeta.status!=="closed"){alert("Hãy khóa đợt chơi trước khi công bố.");return;}const rows=rankRows();if(!rows.length){alert("Chưa có người chơi.");return;}const winners=rows.filter(x=>x.rank===1);await firebaseDB.ref("rounds/"+activeRoundId).update({published:true,winners:winners.map(x=>({uid:x.uid,name:x.name,points:x.points,examScore:examScoreFor(x)})),publishedAt:firebase.database.ServerValue.TIMESTAMP});await firebaseDB.ref("settings/currentRound").update({published:true});document.getElementById("winnerNames").innerHTML=winners.map(x=>'<div>'+esc(x.name)+'</div>').join("");showFireworks();document.getElementById("winnerOverlay").style.display="flex";await loadRound();}
 function showFireworks(){const c=document.getElementById("fireworks"),ctx=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;let particles=[];for(let k=0;k<9;k++){const x=Math.random()*c.width,y=Math.random()*c.height*.65;for(let i=0;i<65;i++){const a=Math.PI*2*i/65,s=1+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:70+Math.random()*30});}}function frame(){ctx.clearRect(0,0,c.width,c.height);particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;ctx.globalAlpha=Math.min(1,p.life/30);ctx.fillStyle=`hsl(${(p.life*5+Math.random()*30)%360},100%,65%)`;ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;if(particles.length)fireworksFrame=requestAnimationFrame(frame);}if(fireworksFrame)cancelAnimationFrame(fireworksFrame);frame();}
 async function revealAnswers(){if(!adminMode){alert("Admin cần đăng nhập trước.");return;}if(!activeRoundId)return;await firebaseDB.ref("rounds/"+activeRoundId).update({answersOpen:true});await firebaseDB.ref("settings/currentRound").update({answersOpen:true});roundMeta.answersOpen=true;renderAnswerReview();alert("Đã mở phần xem lại câu trả lời sai cho người chơi.");}
-function renderAnswerReview(){const sec=document.getElementById("answerReview"),out=document.getElementById("reviewContent");if(!roundMeta.answersOpen){sec.style.display="none";return;}sec.style.display="block";const people=Object.values(roundPlayers||{});let html="";people.forEach(p=>{let wrong=[];Object.entries(p.games||{}).forEach(([mode,g])=>(g.answers||[]).forEach(a=>{if(!a.correct){const q=GAME_META[mode]?.questions?.[a.questionIndex];if(q)wrong.push({mode,q,a});}}));if(wrong.length){html+='<div style="border-top:1px solid var(--line);padding:12px 0"><b>'+esc(p.name||"Người chơi")+'</b>';wrong.forEach(w=>{html+='<p><span class="gold">'+esc(GAME_META[w.mode].title)+'</span> — '+esc(w.q.q)+'<br><span style="color:#ffb2b2">Bạn chọn: '+(w.a.selected===null?'Hết giờ':esc(w.q.a[w.a.selected]||"Không có đáp án"))+'</span><br><span style="color:#72d6a0">Đáp án đúng: '+esc(w.q.a[w.q.c])+'</span></p>';});html+='</div>';}});out.innerHTML=html||"Không có câu trả lời sai trong đợt này.";}
+function renderAnswerReview(){
+ const sec=document.getElementById("answerReview"),out=document.getElementById("reviewContent");
+ if(!roundMeta.answersOpen){sec.style.display="none";return;}
+ sec.style.display="block";
+ const people=adminMode?Object.values(roundPrivatePlayers||{}):(player?[player]:[]);
+ let html="";
+ people.forEach(p=>{
+  let wrong=[];
+  Object.entries(p.games||{}).forEach(([mode,g])=>(g.answers||[]).forEach(a=>{
+   if(!a.correct){const q=GAME_META[mode]?.questions?.[a.questionIndex];if(q)wrong.push({mode,q,a});}
+  }));
+  if(wrong.length){
+   html+='<div style="border-top:1px solid var(--line);padding:12px 0"><b>'+esc(p.name||"Người chơi")+'</b>';
+   wrong.forEach(w=>{html+='<p><span class="gold">'+esc(GAME_META[w.mode].title)+'</span> — '+esc(w.q.q)+'<br><span style="color:#ffb2b2">Bạn chọn: '+(w.a.selected===null?'Hết giờ':esc(w.q.a[w.a.selected]||"Không có đáp án"))+'</span><br><span style="color:#72d6a0">Đáp án đúng: '+esc(w.q.a[w.q.c])+'</span></p>';});
+   html+='</div>';
+  }
+ });
+ out.innerHTML=html||(adminMode?"Không có câu trả lời sai trong đợt này.":"Bạn không có câu trả lời sai cần xem lại.");
+}
 async function lockApp(){
  if(!adminMode||!firebaseAuth.currentUser||firebaseAuth.currentUser.uid!==ADMIN_UID){alert("Chỉ Admin được phép đóng ứng dụng.");return;}
  if(!activeRoundId){alert("Chưa có trò chơi để đóng.");return;}
@@ -361,7 +483,7 @@ async function reopenApp(){
   await createAutoRound(true);
   await loadRound();
   syncAppGate();updateAdminSessionUI();render();
-  alert("Đã mở lại phiên đăng ký mới. Người chơi nhập tên để đăng ký; chỉ khi Admin bấm Bắt đầu thì 15 phút mới chạy.");
+  alert("Đã mở lại ứng dụng. Mỗi người chơi đăng ký sẽ tự bắt đầu lượt 15 phút.");
  }catch(e){alert("Không thể mở lại ứng dụng: "+(e.message||e.code||e));}
 }
 function previewAllQuestions(){
@@ -383,7 +505,7 @@ function previewAllQuestions(){
  document.getElementById('questionPreviewContent').innerHTML=html||'<p>Chưa có câu hỏi.</p>';
  document.getElementById('questionPreviewModal').classList.add('show');
 }
-async function exportData(){if(!adminMode){alert("Vui lòng đăng nhập quản trị trước.");return;}const rows=[["UID","Tên","Điểm tổng","Điểm thi","Điểm vòng quay","Nhập môn","Thử thách thời gian","Đuổi hình bắt chữ","Đoán xu hướng","Đã quay"]];rankRows().forEach(p=>{const g=p.games||{};rows.push([p.uid,p.name,p.points||0,examScoreFor(p),p.wheel?.result||0,!!g.quiz?.done,!!g.speed?.done,!!g.picture?.done,!!g.trend?.done,!!p.wheel?.used]);});const csv="\ufeff"+rows.map(r=>r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="qh-academy-tong-ket-"+(activeRoundId||"round")+".csv";a.click();URL.revokeObjectURL(a.href);}
+async function exportData(){if(!adminMode){alert("Vui lòng đăng nhập quản trị trước.");return;}const rows=[["UID","Tên","Điểm tổng","Điểm thi","Điểm vòng quay","Nhập môn","Thử thách thời gian","Đuổi hình bắt chữ","Đoán xu hướng","Đã quay"]];rankRows().forEach(p=>{const g=p.gameStatus||{};rows.push([p.uid,p.name,p.points||0,examScoreFor(p),p.wheelResult||0,!!g.quiz,!!g.speed,!!g.picture,!!g.trend,!!p.wheelUsed]);});const csv="\ufeff"+rows.map(r=>r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="qh-academy-tong-ket-"+(activeRoundId||"round")+".csv";a.click();URL.revokeObjectURL(a.href);}
 
 function normalizeQuestion(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/đ/g,"d").replace(/[^a-z0-9]+/g," ").trim();}
 
@@ -396,16 +518,30 @@ async function restorePlayerSession(){
   const saved=snap.val();
   currentUid=user.uid;currentName=saved.name||"";player={...freshPlayer(user.uid,currentName),...saved};
   if(!player.games)player=freshPlayer(user.uid,currentName);
+  const profile=(await firebaseDB.ref("privateProfiles/"+currentUid).once("value")).val()||{};
+  document.getElementById("playerName").value=profile.name||currentName;
+  document.getElementById("playerPhone").value=profile.phone||"";
+  document.getElementById("playerName").disabled=true;document.getElementById("playerPhone").disabled=true;
+  if(player.startedAt&&!roundClock)roundClock=setInterval(updateCountdown,500);
   render();
  }catch(e){console.error("Không thể khôi phục phiên người chơi:",e);}
 }
 
-// Firebase Auth LOCAL persistence restores the Admin session after reload/reopen.
+// Firebase Auth keeps one anonymous UID per browser; this allows private profile reads for that player.
 firebaseAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(console.error);
 firebaseAuth.onAuthStateChanged(async user=>{
- if(user && user.uid===ADMIN_UID){firebaseUser=user;adminMode=true;try{await loadRound();updateAdminSessionUI();}catch(e){console.error(e);}}
- else{firebaseUser=user||null;adminMode=false;updateAdminSessionUI();}
+ if(!user){
+  try{await firebaseAuth.signInAnonymously();}catch(e){console.error("Không thể tạo phiên người chơi:",e);document.getElementById("welcome").textContent="Không thể kết nối đăng nhập Firebase. Vui lòng tải lại trang.";}
+  return;
+ }
+ if(user.uid===ADMIN_UID){
+  firebaseUser=user;adminMode=true;
+  try{await loadRound();await loadAdminPhoneDirectory();updateAdminSessionUI();render();syncAppGate();}
+  catch(e){console.error(e);document.getElementById("welcome").textContent=e.message||"Admin cần cập nhật phiên chơi.";}
+ }else{
+  firebaseUser=user;adminMode=false;updateAdminSessionUI();
+  try{await loadRound();await restorePlayerSession();render();syncAppGate();}
+  catch(e){console.error(e);document.getElementById("welcome").textContent=e.message||"Chưa thể tải mini game. Vui lòng thử lại sau.";}
+ }
 });
-// The game and fixed question bank initialize automatically; players register first and Admin starts the shared 15-minute timer. Registered players are restored after a page refresh.
-loadRound().then(async()=>{await restorePlayerSession();render();updateAdminSessionUI();syncAppGate();}).catch(console.error);
 </script></body></html>
