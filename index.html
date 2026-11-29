@@ -54,7 +54,7 @@ const firebaseConfig = {
   appId: "1:721805257293:web:961ea8198ef3b694f20a04"
 };
   const CLOUDINARY_CLOUD_NAME = "fpxu6pqps";
-const CLOUDINARY_UPLOAD_PRESET = "qh-academy-game";
+const CLOUDINARY_UPLOAD_PRESET = "qh_academy_game";
 
 firebase.initializeApp(firebaseConfig);
 const firebaseAuth=firebase.auth(),firebaseDB=firebase.database(),firebaseStorage=firebase.storage();
@@ -538,9 +538,6 @@ function editRoundQuestion(mode,index){
  document.getElementById('qText').scrollIntoView({behavior:'smooth',block:'center'});
 }
 function cancelEditRoundQuestion(){resetQuestionEditor();updateQuestionImageUI();}
-const CLOUDINARY_CLOUD_NAME = "fpxu6pqs";
-const CLOUDINARY_UPLOAD_PRESET = "qh-academy-game";
-
 async function uploadQuestionImages(files, mode) {
   const uploaded = [];
 
