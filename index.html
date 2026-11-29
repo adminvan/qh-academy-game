@@ -16,7 +16,7 @@ input,button,textarea,select{font:inherit}input{background:#09162c;color:white;b
 <body><main class="wrap">
 <header class="top"><div class="brand">QH ACADEMY<small>ADMIN VÂN – ĐIỀU HÀNH MINI GAME</small></div><div class="pill">✦ MINI GAME COMMUNITY</div></header>
 <section class="hero"><div class="eyebrow">LEARN • PLAY • CONNECT</div><h1>SÂN CHƠI <span class="gold">TRI THỨC</span></h1>
-<p>Chọn 4 thử thách theo thứ tự tùy thích. Hoàn thành đủ cả 4 phần để mở Vòng quay may mắn.</p>
+<p>Chọn 4 thử thách theo thứ tự tùy thích. Bạn có thể chọn thứ tự 4 phần thi. Hết 15 phút, vòng quay may mắn tự động mở.</p>
 <div class="join"><input id="playerName" maxlength="24" placeholder="Nhập tên thành viên của bạn"><button id="joinBtn" onclick="join()">Chơi ngay</button></div>
 <div id="welcome" class="muted" style="margin-top:10px;font-size:13px">Nhập tên để đăng ký. Chờ Admin kiểm tra danh sách và bắt đầu.</div><div id="roundCountdown" class="pill" style="display:inline-block;margin-top:10px">Chưa bắt đầu tính giờ</div>
 </section>
@@ -27,22 +27,21 @@ input,button,textarea,select{font:inherit}input{background:#09162c;color:white;b
 <div class="game" id="game-speed"><div class="emoji">⏱️</div><h3>Thử thách thời gian</h3><p>8 câu hỏi • 45 giây cho mỗi câu.</p><button onclick="startGame('speed')">Bắt đầu</button></div>
 <div class="game" id="game-picture"><div class="emoji">🔍</div><h3>Đuổi hình bắt chữ</h3><p>1 câu đố hình ảnh • Không giới hạn thời gian.</p><button onclick="startGame('picture')">Giải đố</button></div>
 <div class="game" id="game-trend"><div class="emoji">📈</div><h3>Đoán xu hướng</h3><p>2 tình huống mô phỏng • Không giới hạn thời gian.</p><button onclick="startGame('trend')">Thử sức</button></div>
-<div class="game" id="game-wheel" style="grid-column:1/-1"><div class="emoji">🎁</div><h3>Vòng quay may mắn</h3><p id="wheelDescription">Hoàn thành đủ 4 phần chơi để mở khóa vòng quay. Mỗi UID chỉ có một lượt quay.</p><button id="wheelButton" onclick="playWheel()" disabled>🔒 Chưa mở khóa</button></div>
+<div class="game" id="game-wheel" style="grid-column:1/-1"><div class="emoji">🎁</div><h3>Vòng quay may mắn</h3><p id="wheelDescription">Vòng quay tự động mở khi hết 15 phút, kể cả khi chưa hoàn thành đủ 4 phần. Mỗi UID chỉ có một lượt quay.</p><button id="wheelButton" onclick="playWheel()" disabled>🔒 Chưa mở khóa</button></div>
 </section>
 <section class="lower"><div class="panel" id="leaderboard"><h2>🏆 Bảng xếp hạng</h2><div id="ranks" class="muted">Chưa có thành viên. Hãy là người đầu tiên tham gia!</div></div><div class="panel"><h2>📌 Thể lệ tham gia</h2>
-<p class="muted">• Người chơi được tự do chọn thứ tự 4 phần thi.<br>• Nhập môn: 4 câu, 60 giây/câu.<br>• Thử thách thời gian: 8 câu, 45 giây/câu.<br>• Đuổi hình bắt chữ và Đoán xu hướng: không giới hạn thời gian.<br>• Hoàn thành phần nào, phần đó khóa vĩnh viễn.<br>• Hoàn thành đủ 4/4 phần mới mở Vòng quay may mắn.<br>• Mỗi UID chỉ được quay một lần. Điểm vòng quay được cộng vào điểm thi để xếp hạng.</p>
+<p class="muted">• Người chơi được tự do chọn thứ tự 4 phần thi.<br>• Nhập môn: 4 câu, 60 giây/câu.<br>• Thử thách thời gian: 8 câu, 45 giây/câu.<br>• Đuổi hình bắt chữ và Đoán xu hướng: không giới hạn thời gian.<br>• Hoàn thành phần nào, phần đó khóa vĩnh viễn.<br>• Hết 15 phút, hệ thống tự động khóa phần thi và mở Vòng quay may mắn, kể cả khi chưa hoàn thành đủ 4 phần.<br>• Mỗi UID chỉ được quay một lần. Điểm vòng quay được cộng vào điểm thi để xếp hạng.</p>
 <p class="note">Các trò chơi kiến thức chỉ phục vụ mục đích học tập, không phải khuyến nghị đầu tư hay tín hiệu giao dịch.</p></div></section>
 <section class="panel" id="answerReview" style="display:none;margin-top:16px"><h2>📖 Xem lại câu trả lời</h2><div id="reviewContent" class="muted">Admin chưa mở phần xem lại.</div></section>
-<details class="panel admin"><summary>⚙ Khu vực quản trị</summary><div class="adminbox"><p class="muted">Admin đăng nhập bằng tài khoản Firebase để xem dữ liệu người chơi đã đồng bộ.</p><input id="adminEmail" type="email" placeholder="Email Admin Firebase"><input id="adminPassword" type="password" placeholder="Mật khẩu Admin Firebase"><button class="secondary" id="adminLoginBtn" onclick="adminLogin()">Đăng nhập quản trị bằng Firebase</button><button class="secondary" id="adminLogoutBtn" style="display:none" onclick="adminLogout()">Đăng xuất Admin</button><div id="adminStatus" class="muted">Chưa đăng nhập.</div><div class="panel" style="padding:14px;margin-top:8px"><h3 style="margin:0 0 8px;color:var(--gold2)">Điều khiển đợt chơi</h3><div id="roundStatus" class="muted">Chưa có đợt chơi đang mở.</div><div class="admin-actions"><button class="secondary" onclick="createNewRound()">＋ Tạo đợt mini game mới</button><button class="secondary" onclick="previewAllQuestions()">👁 Xem trước toàn bộ câu hỏi</button><button onclick="publishRoundAccess()">🔓 Mở quyền truy cập cho người chơi</button><button onclick="startRoundTimer()">▶ Bắt đầu 15 phút</button></div><div id="publishStatus" class="muted">Đợt chơi chưa được công bố cho người chơi.</div><div id="participantList" class="muted">Danh sách người đăng ký sẽ hiển thị tại đây.</div><button class="secondary" onclick="closeRound()">🔒 Khóa đợt & chốt danh sách</button><button class="secondary" onclick="publishWinners()">🏆 Công bố người chiến thắng</button><button class="secondary" onclick="revealAnswers()">📖 Mở đáp án để người chơi xem lại</button><button class="secondary" onclick="lockApp()">⛔ Đóng ứng dụng</button></div><div class="panel" style="padding:14px;margin-top:8px" id="questionAdmin"><h3 style="margin:0 0 8px;color:var(--gold2)">📝 Soạn câu hỏi cho đợt hiện tại</h3><p class="muted">Mỗi đợt tạo bộ câu hỏi mới. Hệ thống kiểm tra trùng lặp trong cả 4 phần chơi.</p><label>Phần chơi</label><select id="qMode" style="width:100%;padding:10px;background:#09162c;color:white;border:1px solid var(--line);border-radius:10px"><option value="quiz">Nhập môn kiến thức</option><option value="speed">Thử thách thời gian</option><option value="picture">Đuổi hình bắt chữ</option><option value="trend">Đoán xu hướng</option></select><input id="qText" placeholder="Nhập nội dung câu hỏi" style="width:100%"><input id="qEmoji" placeholder="Biểu tượng / gợi ý (không bắt buộc)" style="width:100%"><div id="questionImageAdmin" style="display:none;border:1px solid var(--line);border-radius:12px;padding:12px"><label style="display:block;color:var(--gold2);font-weight:700">📷 Hình ảnh minh họa</label><p id="imageLimitText" class="image-help">Chọn ảnh JPG, PNG hoặc WebP. Tối đa 5 MB/ảnh.</p><input id="qImages" type="file" accept="image/jpeg,image/png,image/webp" multiple style="width:100%;padding:9px;background:#09162c;color:white;border:1px solid var(--line);border-radius:10px"><div id="qImagePreview" class="image-grid"></div><div id="qImageStatus" class="image-help">Bạn có thể xem trước, thêm, thay thế hoặc xóa ảnh. Ảnh được tải lên Firebase Storage khi thêm/cập nhật câu hỏi.</div></div><textarea id="qOptions" rows="4" placeholder="Nhập đúng 3 phương án A, B, C (mỗi dòng một phương án)" style="width:100%;background:#09162c;color:white;border:1px solid var(--line);border-radius:10px;padding:12px"></textarea><label>Đáp án đúng (số thứ tự bắt đầu từ 1)</label><input id="qCorrect" type="number" min="1" value="1" style="width:100%"><input id="qExplain" placeholder="Giải thích đáp án (không bắt buộc)" style="width:100%"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" onclick="addRoundQuestion()">＋ Thêm câu hỏi</button><button class="secondary" id="cancelQuestionEdit" style="display:none" onclick="cancelEditRoundQuestion()">Hủy sửa</button><button class="secondary" onclick="saveRoundQuestions()">💾 Lưu bộ câu hỏi</button></div><div id="duplicateNotice" class="muted" style="margin-top:8px"></div><div id="questionList" class="muted" style="margin-top:8px"></div></div><button class="secondary" onclick="exportData()">Xuất bảng điểm (CSV)</button></div></details>
+<details class="panel admin"><summary>⚙ Khu vực quản trị</summary><div class="adminbox"><p class="muted">Admin đăng nhập bằng tài khoản Firebase để xem dữ liệu người chơi đã đồng bộ.</p><input id="adminEmail" type="email" placeholder="Email Admin Firebase"><input id="adminPassword" type="password" placeholder="Mật khẩu Admin Firebase"><button class="secondary" id="adminLoginBtn" onclick="adminLogin()">Đăng nhập quản trị bằng Firebase</button><button class="secondary" id="adminLogoutBtn" style="display:none" onclick="adminLogout()">Đăng xuất Admin</button><div id="adminStatus" class="muted">Chưa đăng nhập.</div><div class="panel" style="padding:14px;margin-top:8px"><h3 style="margin:0 0 8px;color:var(--gold2)">Điều khiển đợt chơi</h3><div id="roundStatus" class="muted">Chưa có đợt chơi đang mở.</div><div class="admin-actions"><button class="secondary" onclick="createNewRound()">＋ Tạo đợt mini game mới</button><button class="secondary" onclick="previewAllQuestions()">👁 Xem trước toàn bộ câu hỏi</button><button onclick="publishRoundAccess()">🔓 Mở quyền truy cập cho người chơi</button><button onclick="startRoundTimer()">▶ Bắt đầu 15 phút</button></div><div id="publishStatus" class="muted">Đợt chơi chưa được công bố cho người chơi.</div><div id="participantList" class="muted">Danh sách người đăng ký sẽ hiển thị tại đây.</div><button class="secondary" onclick="closeRound()">🔒 Khóa đợt & chốt danh sách</button><button class="secondary" onclick="publishWinners()">🏆 Công bố người chiến thắng</button><button class="secondary" onclick="revealAnswers()">📖 Mở đáp án để người chơi xem lại</button><button class="secondary" onclick="lockApp()">⛔ Đóng ứng dụng</button></div><div class="panel" style="padding:14px;margin-top:8px"><h3 style="margin:0 0 8px;color:var(--gold2)">📚 Bộ câu hỏi cố định</h3><p class="muted">Bộ câu hỏi đã được thiết lập sẵn trong website. Admin có thể xem trước nhưng không thể thêm, sửa hoặc xóa câu hỏi.</p></div><button class="secondary" onclick="exportData()">Xuất bảng điểm (CSV)</button></div></details>
 <div class="footer">Mỗi lần đăng nhập tạo UID mới. Dữ liệu được lưu riêng theo từng đợt mini game để Admin tổng kết.<br>© QH ACADEMY • MINI GAME COMMUNITY</div></main>
-<div id="closedOverlay" style="display:none;position:fixed;inset:0;z-index:30;background:#081225f5;align-items:center;justify-content:center;text-align:center;padding:24px"><div><div style="font-size:60px">🔒</div><h1 style="color:var(--gold2)">MINI GAME CHƯA MỞ TRUY CẬP</h1><p class="muted">Admin đang hoàn thiện và kiểm tra câu hỏi. Vui lòng quay lại khi Admin thông báo mở quyền truy cập.</p></div></div>
+<div id="closedOverlay" style="display:none;position:fixed;inset:0;z-index:30;background:#081225f5;align-items:center;justify-content:center;text-align:center;padding:24px"><div><div style="font-size:60px">🔒</div><h1 style="color:var(--gold2)">MINI GAME CHƯA MỞ TRUY CẬP</h1><p class="muted">Admin chưa mở quyền tham gia. Vui lòng quay lại khi có thông báo.</p></div></div>
 <div id="winnerOverlay" style="display:none;position:fixed;inset:0;z-index:20;background:#061126f2;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden"><canvas id="fireworks" style="position:absolute;inset:0;width:100%;height:100%"></canvas><div style="position:relative;z-index:2;max-width:800px"><div style="font-size:64px">🏆</div><div style="letter-spacing:4px;color:var(--gold);font-weight:800">QH ACADEMY • VINH DANH</div><h1 style="font-size:clamp(32px,7vw,64px);color:#f5dfa5;margin:12px 0">CHÚC MỪNG NGƯỜI CHIẾN THẮNG!</h1><div id="winnerNames" style="font-size:clamp(24px,5vw,42px);font-weight:900"></div><button style="margin-top:24px" onclick="document.getElementById('winnerOverlay').style.display='none'">Đóng</button></div></div>
 <div class="modal" id="questionPreviewModal"><div class="dialog"><button class="close" onclick="document.getElementById('questionPreviewModal').classList.remove('show')">Đóng ✕</button><h2>👁 Xem trước bộ câu hỏi</h2><div id="questionPreviewContent"></div></div></div>
 <div class="modal" id="modal"><div class="dialog"><button class="close" onclick="pauseGame()">Về trang chủ ✕</button><h2 id="gameTitle">Thử thách</h2><div id="gameBody"></div></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyDA-sdn_LqMmT9Ell0EW5jHUkAXTr9VG6M",
@@ -53,39 +52,38 @@ const firebaseConfig = {
   messagingSenderId: "721805257293",
   appId: "1:721805257293:web:961ea8198ef3b694f20a04"
 };
-  const CLOUDINARY_CLOUD_NAME = "fpxu6pqps";
-const CLOUDINARY_UPLOAD_PRESET = "qh-academy-game";
-
 firebase.initializeApp(firebaseConfig);
-const firebaseAuth=firebase.auth(),firebaseDB=firebase.database(),firebaseStorage=firebase.storage();
+const firebaseAuth=firebase.auth(),firebaseDB=firebase.database();
 const ADMIN_UID="2hiuy03VXJNsynAYSpxoES4e0bF2";
 const LOCAL_KEY="qhacademy_v3_cache";
 let firebaseUser=null,currentUid="",currentName="",player=null,adminMode=false;
 let activeMode="",questionIndex=0,questionTimer=null,questionDeadline=0,answerBusy=false;
 const quizQuestions=[
- {q:'Hợp đồng hàng hóa phái sinh được chuẩn hóa chủ yếu về nội dung nào?',a:['Khối lượng, chất lượng và tháng giao dịch','Lợi nhuận chắc chắn của người mua','Mức giá cố định cho mọi thời điểm'],c:0,e:'Hợp đồng chuẩn hóa quy định các điều khoản như quy mô, chất lượng, tháng giao dịch và phương thức tất toán.'},
- {q:'Ký quỹ ban đầu thường được hiểu là gì?',a:['Khoản tiền bảo đảm để mở vị thế','Phí môi giới trả hằng tháng','Tiền mua toàn bộ hàng hóa vật chất'],c:0,e:'Ký quỹ là khoản bảo đảm thực hiện nghĩa vụ của vị thế, không phải toàn bộ giá trị hợp đồng.'},
- {q:'Đòn bẩy tài chính có thể dẫn đến điều gì?',a:['Chỉ làm tăng lợi nhuận','Không ảnh hưởng đến rủi ro','Khuếch đại cả lãi và lỗ'],c:2,e:'Đòn bẩy có thể khuếch đại cả lợi nhuận lẫn thua lỗ.'},
- {q:'Trước ngày hết hạn, các trader trên thế giới có những lựa chọn nào sau đây?',a:['Đóng vị thế, chuyển sang kỳ hạn tiếp theo hoặc thực hiện quy trình tất toán/giao nhận theo quy định hợp đồng','Bắt buộc giữ hợp đồng vô thời hạn','Tự động gia hạn mà không cần kiểm tra quy định'],c:0,e:'Cần kiểm tra đặc tả hợp đồng và quy định của sở giao dịch; lựa chọn cụ thể tùy loại hợp đồng.'}
-];
-
-const trendQuestions=[
- {q:'Báo cáo cho thấy tồn kho dầu tăng nhiều hơn dự kiến, trong khi nhu cầu chưa có tín hiệu cải thiện. Bạn nên làm gì?',a:['Kiểm tra thêm bối cảnh và phản ứng giá trước khi kết luận','Mua ngay vì tồn kho tăng luôn khiến giá tăng','Bán toàn bộ mà không cần kế hoạch'],c:0,e:'Dữ liệu đơn lẻ không đủ để kết luận; cần đối chiếu kỳ vọng, bối cảnh và phản ứng thị trường.'},
- {q:'Giá cà phê tăng mạnh sau tin thời tiết bất lợi. Cách đánh giá nào hợp lý nhất?',a:['Kiểm tra mức độ ảnh hưởng, vùng sản xuất và thông tin đã phản ánh vào giá chưa','Cho rằng giá chắc chắn tiếp tục tăng','Bỏ qua diễn biến tồn kho'],c:0,e:'Cần đánh giá tác động thực tế, mức độ bất ngờ và kỳ vọng đã được phản ánh vào giá.'}
+ {q:'Lạm phát tương đối cao trong một quốc gia sẽ dẫn đến điều gì?',a:['Tăng giá trị đồng tiền của họ','Giảm sức mua của đồng tiền của họ','Các sản phẩm quốc gia sẽ trở nên cạnh tranh hơn'],c:1,e:'Lạm phát cao làm sức mua của đồng tiền giảm.'},
+ {q:'Hợp đồng kỳ hạn (Forward Contract) mang đặc điểm cơ bản nào?',a:['Được niêm yết chuẩn hóa trên sở giao dịch tập trung','Không có rủi ro đối tác vì được phát triển hoàn toàn','Là thỏa thuận mua bán một lượng tài sản cơ sở nhất định, giá và thời điểm giao nhận xác định ngay tại hiện tại thuộc thị trường OTC'],c:2,e:'Hợp đồng kỳ hạn là thỏa thuận phi tập trung (OTC), các điều khoản được hai bên xác định trước.'},
+ {q:'Phân tích kỹ thuật chủ yếu dựa vào:',a:['Dữ liệu lịch sử giá và khối lượng giao dịch','Tin tức vĩ mô','Báo cáo tài chính'],c:0,e:'Phân tích kỹ thuật chủ yếu nghiên cứu dữ liệu giá và khối lượng giao dịch trong quá khứ.'},
+ {q:'Ký quỹ yêu cầu là:',a:['Số tiền ký quỹ tối thiểu của các TVKD, không bao gồm ký quỹ bắt buộc nhằm bảo đảm các nghĩa vụ trong giao dịch bao gồm vị thế mới và duy trì vị thế mở','Khoản áp dụng cho vị thế đã đóng, không liên quan đến việc mở vị thế mới','Mức ký quỹ tối thiểu mà khách hàng phải có trên tài khoản giao dịch theo quy định của MXV khi mở vị thế'],c:2,e:'Theo đáp án của bộ câu hỏi: mức ký quỹ tối thiểu khách hàng phải có trên tài khoản theo quy định của MXV khi mở vị thế.'}
 ];
 
 const speedQuestions=[
  {q:'Giá trị danh nghĩa của hợp đồng là gì?',a:['Giá trị quy đổi theo giá thị trường và quy mô hợp đồng','Số tiền thưởng của sàn','Khoản phí rút tiền'],c:0,e:'Giá trị danh nghĩa thường được tính từ giá hợp đồng nhân với quy mô hợp đồng.'},
  {q:'Chênh lệch giá mua và giá bán thường được gọi là gì?',a:['Spread','Swap','Volume'],c:0,e:'Spread là khoảng cách giữa giá chào mua và giá chào bán.'},
- {q:'Tại sao quy định không được trùng lặp nhân sự giữa trụ sở chính và chi nhánh/địa điểm kinh doanh?',a:['Để tiết kiệm chi phí lương cho thành viên','Không có lý do cụ thể, chỉ là hình thức','Để tránh tình trạng nhân sự “ảo” không được kiểm soát'],c:2,e:'Quy định nhằm bảo đảm nhân sự được bố trí thực tế, rõ ràng và có thể kiểm soát, tránh tình trạng nhân sự “ảo”.'},
- {q:'Báo cáo thời tiết tại vùng sản xuất ngô có thể hữu ích vì sao?',a:['Thời tiết có thể ảnh hưởng tiến độ gieo trồng và năng suất','Thời tiết quyết định trực tiếp tỷ giá','Thời tiết không liên quan đến nông sản'],c:0,e:'Thời tiết là một biến số quan trọng đối với mùa vụ và triển vọng sản lượng.'},
+ {q:'Tại sao quy định không được trùng lặp nhân sự giữa trụ sở chính và chi nhánh/địa điểm kinh doanh?',a:['Để tiết kiệm chi phí lương cho thành viên','Không có lý do cụ thể, chỉ là hình thức','Để tránh tình trạng nhân sự “ảo” không được kiểm soát'],c:2,e:'Quy định nhằm bảo đảm nhân sự được bố trí thực tế, rõ ràng và có thể kiểm soát.'},
+ {q:'Báo cáo thời tiết tại vùng sản xuất ngô có thể hữu ích vì sao?',a:['Thời tiết có thể ảnh hưởng tiến độ gieo trồng và năng suất','Thời tiết quyết định trực tiếp tỷ giá','Thời tiết không liên quan đến nông sản'],c:0,e:'Thời tiết là biến số quan trọng đối với mùa vụ và triển vọng sản lượng.'},
  {q:'Khi một nhà giao dịch đặt khối lượng quá lớn so với vốn, rủi ro nào có thể xảy ra?',a:['Biến động nhỏ cũng có thể gây ảnh hưởng lớn đến tài khoản','Rủi ro tự động giảm','Không cần theo dõi ký quỹ'],c:0,e:'Khối lượng vị thế cần phù hợp với vốn và khả năng chịu rủi ro.'},
- {q:'Thị trường hàng hóa phái sinh được cấp phép lần đầu tiên vào năm nào?',a:['2018','2006','2017'],c:0,e:'Theo đáp án chuẩn do Admin cung cấp: năm 2018.'},
+ {q:'Thị trường hàng hóa phái sinh được cấp phép lần đầu tiên vào năm nào?',a:['2018','2006','2017'],c:0,e:'Theo đáp án của bộ câu hỏi QH Academy: năm 2018.'},
  {q:'Vai trò của trung tâm thanh toán bù trừ trong thị trường là gì?',a:['Hỗ trợ quản lý nghĩa vụ và rủi ro thanh toán giữa các bên','Dự báo chính xác giá tương lai','Đưa ra khuyến nghị mua bán cá nhân'],c:0,e:'Cơ chế bù trừ giúp quản lý nghĩa vụ của các bên theo quy tắc thị trường.'},
- {q:'Tại sao Argentina thường xuất khẩu khô và dầu đậu nành nhiều hơn là xuất khẩu đậu tương thô?',a:['Do chất lượng đậu tương thô kém','Do chính sách thuế xuất khẩu ưu đãi cho sản phẩm chế biến','Do nhu cầu trong nước quá thấp'],c:1,e:'Chính sách thuế xuất khẩu tạo ưu đãi tương đối cho các sản phẩm chế biến như khô đậu nành và dầu đậu nành.'}
+ {q:'Tại sao Argentina thường xuất khẩu khô và dầu đậu nành nhiều hơn là xuất khẩu đậu tương thô?',a:['Do chất lượng đậu tương thô kém','Do chính sách thuế xuất khẩu ưu đãi cho sản phẩm chế biến','Do nhu cầu trong nước quá thấp'],c:1,e:'Chính sách thuế xuất khẩu có thể tạo ưu đãi tương đối cho sản phẩm chế biến.'}
 ];
 
-const pictureQuestions=[{emoji:'☕ + 🌱 + 🌧️',q:'Những biểu tượng này gợi đến yếu tố nào trong thị trường cà phê?',a:['Thời tiết và mùa vụ','Đáo hạn hợp đồng','Lệnh dừng lỗ'],c:0,e:'Thời tiết và mùa vụ có thể ảnh hưởng năng suất, chất lượng và nguồn cung cà phê.'}];
+const pictureQuestions=[
+ {emoji:'☕ + 🌱 + 🌧️',q:'Ba biểu tượng này gợi đến yếu tố nào có thể ảnh hưởng mạnh đến nguồn cung cà phê?',a:['Thời tiết và mùa vụ','Đáo hạn hợp đồng','Lệnh dừng lỗ'],c:0,e:'Thời tiết và mùa vụ ảnh hưởng đến sinh trưởng, năng suất và nguồn cung cà phê.'}
+];
+
+const trendQuestions=[
+ {q:'Báo cáo cho thấy tồn kho dầu tăng nhiều hơn dự kiến, trong khi nhu cầu chưa có tín hiệu cải thiện. Cách xử lý nào hợp lý nhất?',a:['Kiểm tra thêm bối cảnh và phản ứng giá trước khi kết luận','Mua ngay vì tồn kho tăng luôn khiến giá tăng','Bán toàn bộ mà không cần kế hoạch'],c:0,e:'Không nên kết luận chỉ từ một dữ liệu. Cần so sánh với kỳ vọng, bối cảnh cung cầu và phản ứng giá.'},
+ {q:'Giá cà phê tăng mạnh sau tin thời tiết bất lợi tại vùng sản xuất. Bạn nên đánh giá điều gì trước tiên?',a:['Mua ngay vì giá chắc chắn tiếp tục tăng','Mức độ ảnh hưởng thực tế, vùng sản xuất và thông tin đã phản ánh vào giá hay chưa','Bỏ qua diễn biến tồn kho và mùa vụ'],c:1,e:'Cần đánh giá mức độ tác động thực tế, tính bất ngờ của thông tin và kỳ vọng đã phản ánh vào giá.'}
+];
 
 let GAME_META={
  quiz:{title:"🧠 Nhập môn kiến thức",questions:quizQuestions,seconds:60},
@@ -95,7 +93,6 @@ let GAME_META={
  };
 const GAME_LABELS={quiz:"🧠 Nhập môn kiến thức",speed:"⏱️ Thử thách thời gian",picture:"🔍 Đuổi hình bắt chữ",trend:"📈 Đoán xu hướng"};
 let roundQuestions={quiz:[],speed:[],picture:[],trend:[]};
-let editingQuestion=null,existingQuestionImages=[],pendingQuestionFiles=[],questionImagesToDelete=[],editingRemovedImages=[];
 function applyRoundQuestions(qs){roundQuestions=qs||{quiz:[],speed:[],picture:[],trend:[]};for(const k of Object.keys(GAME_LABELS)){GAME_META[k]={title:GAME_LABELS[k],questions:Array.isArray(roundQuestions[k])?roundQuestions[k]:[],seconds:k==='quiz'?60:k==='speed'?45:0};} }
 function freshPlayer(uid,name){return {uid,name,points:0,plays:0,games:{quiz:{index:0,score:0,answers:[],done:false},speed:{index:0,score:0,answers:[],done:false},picture:{index:0,score:0,answers:[],done:false},trend:{index:0,score:0,answers:[],done:false}},wheel:{used:false,result:null},createdAt:firebase.database.ServerValue.TIMESTAMP};}
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -149,11 +146,11 @@ function render(){
   btn.textContent=done?"✓ Đã hoàn thành":(g&&g.index>0?"Tiếp tục phần chơi":"Bắt đầu");
  });
  const wheel=document.getElementById("game-wheel"),wb=document.getElementById("wheelButton"),wd=document.getElementById("wheelDescription");
- const canSpin=!!p&&allDone()&&!p.wheel.used;
+ const canSpin=!!p&&roundMeta.status==="wheel"&&!p.wheel.used&&!roundMeta.locked;
  wheel.classList.toggle("done",!!(p&&p.wheel.used));
  wb.disabled=!canSpin;
  wb.textContent=p&&p.wheel.used?"✓ Đã sử dụng lượt quay":(canSpin?"🎡 Quay may mắn":"🔒 Chưa mở khóa");
- wd.textContent=!p?"Đăng nhập để bắt đầu.":(p.wheel.used?"Bạn đã quay một lần. Kết quả: "+p.wheel.result+" điểm.":(allDone()?"Bạn đã hoàn thành đủ 4/4 phần. Vòng quay đã mở!":"Đã hoàn thành "+completedCount()+"/4 phần. Cần hoàn thành đủ 4 phần để mở khóa."));
+ wd.textContent=!p?"Đăng nhập để bắt đầu.":(p.wheel.used?"Bạn đã quay một lần. Kết quả: "+p.wheel.result+" điểm.":(roundMeta.status==="wheel"?"Hết 15 phút. Vòng quay may mắn đã mở!":(allDone()?"Bạn đã hoàn thành đủ 4/4 phần. Chờ hết 15 phút để mở vòng quay.":"Đã hoàn thành "+completedCount()+"/4 phần.")));
  const ranks=document.getElementById("ranks");
  if(p)ranks.innerHTML='<div class="rank"><span>⭐ '+esc(currentName)+'</span><strong>'+Number(p.points||0)+' điểm</strong></div><div class="muted">Bảng xếp hạng đầy đủ do Admin xem trong khu vực quản trị.</div>';
  else ranks.textContent="Hãy đăng nhập để xem điểm của bạn.";
@@ -223,7 +220,6 @@ async function completeGame(){
 }
 async function playWheel(){
  if(!ready())return;
- if(!allDone()){alert("Bạn cần hoàn thành đủ cả 4 phần chơi mới được mở Vòng quay may mắn.");return;}
  if(player.wheel.used){alert("UID này đã sử dụng lượt quay may mắn.");return;}
  const result=Math.floor(Math.random()*11);
  try{
@@ -293,7 +289,7 @@ async function loadRound(){
  const closedLayer=document.getElementById("closedOverlay");if(closedLayer)closedLayer.style.display=((v.locked||!v.published)&&!adminMode?"flex":"none");
  if(roundListener){roundListener.off();roundListener=null;}if(roundControlListener){roundControlListener.off();roundControlListener=null;}roundPlayers={};
  roundControlListener=firebaseDB.ref("settings/currentRound");roundControlListener.on("value",live=>{const next=live.val()||{};if(next.id===activeRoundId){roundMeta=next;const layer=document.getElementById("closedOverlay");if(layer)layer.style.display=((next.locked||!next.published)&&!adminMode?"flex":"none");if(next.status==="active"&&!roundClock)roundClock=setInterval(updateCountdown,500);if(next.status!=="active"&&roundClock){clearInterval(roundClock);roundClock=null;}render();}});
- if(activeRoundId){const qSnap=await roundRoot().child("questions").once("value");applyRoundQuestions(qSnap.val()||{quiz:[],speed:[],picture:[],trend:[]});roundListener=roundRoot().child("players");roundListener.on("value",ss=>{roundPlayers=ss.val()||{};render();if(roundMeta.answersOpen)renderAnswerReview();});}else applyRoundQuestions({quiz:[],speed:[],picture:[],trend:[]});
+ if(activeRoundId){const qSnap=await roundRoot().child("questions").once("value");applyRoundQuestions(qSnap.val()||{quiz:quizQuestions,speed:speedQuestions,picture:pictureQuestions,trend:trendQuestions});roundListener=roundRoot().child("players");roundListener.on("value",ss=>{roundPlayers=ss.val()||{};render();if(roundMeta.answersOpen)renderAnswerReview();});}else applyRoundQuestions({quiz:[],speed:[],picture:[],trend:[]});
  if(roundMeta.status==="active"&&!roundClock)roundClock=setInterval(updateCountdown,500);updateRoundStatus();
 }
 function updateRoundStatus(){const el=document.getElementById("roundStatus");const people=Object.values(roundPlayers||{}).filter(p=>p&&p.uid);if(el)el.textContent=!activeRoundId?"Chưa có đợt chơi.":("Đợt: "+activeRoundId+" • Trạng thái: "+(roundMeta.status||"registration")+" • Số người: "+people.length+(roundMeta.published?" • Đã mở truy cập":" • Chưa mở truy cập")+(roundMeta.answersOpen?" • Đã mở đáp án":""));const list=document.getElementById("participantList");if(list)list.innerHTML='<b>Danh sách đăng ký ('+people.length+')</b>'+ (people.length?people.map((p,i)=>'<div class="rank"><span>'+(i+1)+'. '+esc(p.name||"Chưa có tên")+'</span><span class="muted">'+(p.uid===currentUid?'Bạn đã đăng ký':'Đã đăng ký')+'</span></div>').join(""):'<p class="muted">Chưa có người đăng ký.</p>');updateCountdown();}
@@ -316,7 +312,7 @@ async function savePlayer(){if(!currentUid||!player||!activeRoundId)return;cache
 function render(){
  const p=player;document.getElementById("myPoints").textContent=p?Number(p.points||0):0;document.getElementById("myPlays").textContent=p?completedCount()+"/4":"0/4";
  const cards={quiz:"game-quiz",speed:"game-speed",picture:"game-picture",trend:"game-trend"};Object.entries(cards).forEach(([k,id])=>{const el=document.getElementById(id),btn=el.querySelector("button"),done=gameDone(k);el.classList.toggle("done",done);btn.disabled=!p||done||roundMeta.status!=="active"||roundMeta.locked||Date.now()>=Number(roundMeta.deadline||0)||!GAME_META[k].questions.length;btn.textContent=done?"✓ Đã hoàn thành":(p&&p.games[k].index>0?"Tiếp tục phần chơi":"Bắt đầu");});
- const canSpin=!!p&&roundMeta.status==="wheel"&&!p.wheel.used&&!roundMeta.locked;const wb=document.getElementById("wheelButton");wb.disabled=!canSpin;wb.textContent=p&&p.wheel.used?"✓ Đã sử dụng lượt quay":(canSpin?"🎡 Quay may mắn":"🔒 Chưa mở khóa");document.getElementById("wheelDescription").textContent=!p?"Đăng nhập để bắt đầu.":(p.wheel.used?"Bạn đã quay một lần. Kết quả: "+p.wheel.result+" điểm.":(roundMeta.status==="wheel"?"Thời gian thi đã kết thúc. Vòng quay may mắn đã mở!":(allDone()?"Bạn đã hoàn thành đủ 4/4 phần. Hãy chờ hết giờ để mở vòng quay.":"Đã hoàn thành "+completedCount()+"/4 phần.")));
+ const canSpin=!!p&&roundMeta.status==="wheel"&&!p.wheel.used&&!roundMeta.locked;const wb=document.getElementById("wheelButton");wb.disabled=!canSpin;wb.textContent=p&&p.wheel.used?"✓ Đã sử dụng lượt quay":(canSpin?"🎡 Quay may mắn":"🔒 Chưa mở khóa");document.getElementById("wheelDescription").textContent=!p?"Đăng nhập để bắt đầu.":(p.wheel.used?"Bạn đã quay một lần. Kết quả: "+p.wheel.result+" điểm.":(roundMeta.status==="wheel"?"Thời gian thi đã kết thúc. Vòng quay may mắn đã mở!":(roundMeta.status==="wheel"?"Hết 15 phút. Vòng quay may mắn đã mở!":(allDone()?"Bạn đã hoàn thành đủ 4/4 phần. Hãy chờ hết giờ để mở vòng quay.":"Đã hoàn thành "+completedCount()+"/4 phần."))));
  const rows=rankRows();document.getElementById("ranks").innerHTML=rows.length?rows.map(x=>'<div class="rank"><span>'+(["🥇","🥈","🥉"][Math.min(x.rank-1,2)]||"⭐")+' '+esc(x.name||"Thành viên")+'</span><strong>Hạng '+x.rank+'</strong></div>').join(""):'<span class="muted">Chưa có thành viên tham gia đợt này.</span>';
  document.getElementById("myRank").textContent=p?(rows.find(x=>x.uid===currentUid)?.rank||"—"):"—";updateRoundStatus();if(roundMeta.answersOpen)renderAnswerReview();
 }
@@ -386,7 +382,7 @@ async function ensureAdminRoundContext(){
       trend:Array.isArray(questions.trend)?questions.trend:[]
     };
     applyRoundQuestions(roundQuestions);
-    showQuestionList();
+    
   }
   updateRoundStatus();
   return activeRoundId;
@@ -405,7 +401,7 @@ async function createNewRound(){
        !confirm("Đợt hiện tại vẫn đang mở. Tạo đợt mới sẽ chuyển đợt cũ sang lưu trữ. Tiếp tục?")) return;
 
     const id = "QH-" + new Date().toISOString().replace(/[-:T.Z]/g,"").slice(0,14);
-    const initialQuestions = {quiz:[],speed:[],picture:[],trend:[]};
+    const initialQuestions = {quiz:quizQuestions,speed:speedQuestions,picture:pictureQuestions,trend:trendQuestions};
     const newMeta = {id,status:"registration",locked:false,published:false,answersOpen:false};
 
     await firebaseDB.ref("rounds/"+id).set({
@@ -424,10 +420,10 @@ async function createNewRound(){
     // Reassert the confirmed round id after loadRound has completed.
     activeRoundId = id;
     roundMeta = {...newMeta, ...(roundMeta||{})};
-    showQuestionList();
+    
     document.getElementById("closedOverlay").style.display = "none";
     document.getElementById("adminStatus").innerHTML = '<span class="admin-status">Admin đã đăng nhập • Đợt hiện tại: '+esc(id)+'</span>';
-    alert("Đã mở đợt đăng ký mới: "+id+". Soạn câu hỏi; sau khi thêm đủ câu, nhấn Lưu bộ câu hỏi.");
+    alert("Đã mở đợt đăng ký mới: "+id+". Bộ câu hỏi cố định đã được thiết lập sẵn.");
   }catch(e){
     console.error(e);
     alert("Không thể tạo/mở đợt chơi: " + (e.message || e.code || e));
@@ -466,7 +462,6 @@ function validateQuestionSet(){
    const q=qs[i];if(!String(q.q||'').trim()||!Array.isArray(q.a)||q.a.length!==3||!Number.isInteger(Number(q.c))||Number(q.c)<0||Number(q.c)>2)return GAME_LABELS[k]+' — câu '+(i+1)+' thiếu nội dung, 3 phương án hoặc đáp án hợp lệ.';
   }
  }
- for(const mode of ['picture','trend']){const limit=imageModeLimit(mode);for(let i=0;i<roundQuestions[mode].length;i++){const n=(roundQuestions[mode][i].images||[]).length;if(n<1||n>limit)return GAME_LABELS[mode]+' — câu '+(i+1)+' phải có từ 1 đến '+limit+' ảnh.';}}
  const seen=new Map();for(const k of Object.keys(GAME_LABELS)){for(let i=0;i<roundQuestions[k].length;i++){const n=normalizeQuestion(roundQuestions[k][i].q);if(seen.has(n)){const old=seen.get(n);return 'Câu hỏi trùng: '+GAME_LABELS[k]+' câu '+(i+1)+' trùng với '+GAME_LABELS[old.k]+' câu '+(old.i+1)+'.';}seen.set(n,{k,i});}}
  return '';
 }
@@ -477,7 +472,7 @@ async function publishRoundAccess(){
   const savedSnap=await roundRoot().child('questions').once('value');
   const saved=savedSnap.val()||{};
   for(const k of Object.keys(GAME_LABELS)){
-   if(JSON.stringify(saved[k]||[])!==JSON.stringify(roundQuestions[k]||[])){alert('Bạn vừa thay đổi câu hỏi nhưng chưa lưu. Hãy bấm “Lưu bộ câu hỏi” rồi xem trước và mở quyền truy cập.');return;}
+   if(JSON.stringify(saved[k]||[])!==JSON.stringify(roundQuestions[k]||[])){alert('Bộ câu hỏi cố định chưa được đồng bộ cho đợt này. Hãy tạo đợt mới rồi thử lại.');return;}
   }
   if(!confirm('Bạn đã kiểm tra toàn bộ câu hỏi chưa? Mở quyền truy cập sẽ cho phép người chơi đăng ký đợt này.'))return;
   await roundRoot().update({published:true,publishedAt:firebase.database.ServerValue.TIMESTAMP});
@@ -489,214 +484,14 @@ async function publishRoundAccess(){
 
 async function exportData(){if(!adminMode){alert("Vui lòng đăng nhập quản trị trước.");return;}const rows=[["UID","Tên","Điểm tổng","Điểm thi","Điểm vòng quay","Nhập môn","Thử thách thời gian","Đuổi hình bắt chữ","Đoán xu hướng","Đã quay"]];rankRows().forEach(p=>{const g=p.games||{};rows.push([p.uid,p.name,p.points||0,examScoreFor(p),p.wheel?.result||0,!!g.quiz?.done,!!g.speed?.done,!!g.picture?.done,!!g.trend?.done,!!p.wheel?.used]);});const csv="\ufeff"+rows.map(r=>r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="qh-academy-tong-ket-"+(activeRoundId||"round")+".csv";a.click();URL.revokeObjectURL(a.href);}
 
-function imageModeLimit(mode){return mode==='picture'?3:(mode==='trend'?5:0);}
-function currentImageCount(){return existingQuestionImages.length+pendingQuestionFiles.length;}
-function revokeQuestionPreviews(){document.querySelectorAll('#qImagePreview img[data-object-url="1"]').forEach(img=>{try{URL.revokeObjectURL(img.src)}catch(e){}});}
-function updateQuestionImageUI(){
- const mode=document.getElementById('qMode')?.value,box=document.getElementById('questionImageAdmin');
- if(!box)return;
- const limit=imageModeLimit(mode);box.style.display=limit?'block':'none';
- document.getElementById('imageLimitText').textContent=limit?`Phần này tối đa ${limit} ảnh/câu hỏi • Mỗi ảnh tối đa 5 MB • JPG, PNG, WebP.`:'Phần chơi này không dùng ảnh tải lên.';
-}
-function renderQuestionImagePreview(){
- const out=document.getElementById('qImagePreview');if(!out)return;
- let html='';
- existingQuestionImages.forEach((im,i)=>{html+=`<div class="image-item"><img src="${esc(im.url)}" alt="Ảnh hiện có"><button type="button" onclick="removeExistingQuestionImage(${i})">Xóa</button></div>`;});
- pendingQuestionFiles.forEach((file,i)=>{const url=URL.createObjectURL(file);html+=`<div class="image-item"><img data-object-url="1" src="${url}" alt="Ảnh xem trước"><button type="button" onclick="removePendingQuestionImage(${i})">Xóa</button></div>`;});
- revokeQuestionPreviews();out.innerHTML=html;
- const mode=document.getElementById('qMode').value,limit=imageModeLimit(mode),count=currentImageCount();
- document.getElementById('qImageStatus').textContent=`Đã chọn ${count}/${limit} ảnh. Mỗi ảnh tối đa 5 MB.`;
-}
-function removeExistingQuestionImage(i){const im=existingQuestionImages.splice(i,1)[0];if(im)editingRemovedImages.push(im);renderQuestionImagePreview();}
-function removePendingQuestionImage(i){pendingQuestionFiles.splice(i,1);renderQuestionImagePreview();}
-function handleQuestionImageSelection(input){
- const mode=document.getElementById('qMode').value,limit=imageModeLimit(mode);if(!limit){input.value='';return;}
- const accepted=['image/jpeg','image/png','image/webp'];
- for(const file of Array.from(input.files||[])){
-  if(!accepted.includes(file.type)){alert('Chỉ chấp nhận ảnh JPG, PNG hoặc WebP.');continue;}
-  if(file.size>5*1024*1024){alert(`Ảnh “${file.name}” vượt quá 5 MB. Vui lòng chọn ảnh nhỏ hơn.`);continue;}
-  if(currentImageCount()>=limit){alert(`Phần này chỉ được tải tối đa ${limit} ảnh cho mỗi câu hỏi.`);break;}
-  pendingQuestionFiles.push(file);
- }
- input.value='';renderQuestionImagePreview();
-}
-function resetQuestionEditor(){
- editingQuestion=null;existingQuestionImages=[];pendingQuestionFiles=[];editingRemovedImages=[];
- ['qText','qOptions','qExplain','qEmoji'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
- document.getElementById('qCorrect').value='1';document.getElementById('qImages').value='';
- renderQuestionImagePreview();document.getElementById('duplicateNotice').textContent='';
- const btn=document.querySelector('#questionAdmin button[onclick="addRoundQuestion()"]');if(btn)btn.textContent='＋ Thêm câu hỏi';const cancel=document.getElementById('cancelQuestionEdit');if(cancel)cancel.style.display='none';
-}
-function editRoundQuestion(mode,index){
- if(!adminMode)return;
- const q=roundQuestions[mode]?.[index];if(!q)return;
- resetQuestionEditor();editingQuestion={mode,index};document.getElementById('qMode').value=mode;
- document.getElementById('qText').value=q.q||'';document.getElementById('qOptions').value=(q.a||[]).join('\n');
- document.getElementById('qCorrect').value=String(Number(q.c||0)+1);document.getElementById('qExplain').value=q.e||'';document.getElementById('qEmoji').value=q.emoji||'';
- existingQuestionImages=Array.isArray(q.images)?q.images.slice():[];editingRemovedImages=[];updateQuestionImageUI();renderQuestionImagePreview();
- const btn=document.querySelector('#questionAdmin button[onclick="addRoundQuestion()"]');if(btn)btn.textContent='💾 Cập nhật câu hỏi';const cancel=document.getElementById('cancelQuestionEdit');if(cancel)cancel.style.display='inline-block';
- document.getElementById('qText').scrollIntoView({behavior:'smooth',block:'center'});
-}
-function cancelEditRoundQuestion(){resetQuestionEditor();updateQuestionImageUI();}
-async function uploadQuestionImages(files, mode) {
-  const uploaded = [];
+function normalizeQuestion(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/đ/g,"d").replace(/[^a-z0-9]+/g," ").trim();}
 
-  for (const file of files) {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
-    formData.append(
-      "folder",
-      `qh-academy/rounds/${activeRoundId}/questions/${mode}`
-    );
-
-    const response = await fetch(
-      `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
-      {
-        method: "POST",
-        body: formData
-      }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok || !data.secure_url) {
-      throw new Error(
-        data.error?.message || "Không thể tải ảnh lên Cloudinary."
-      );
-    }
-
-    uploaded.push({
-      url: data.secure_url,
-      public_id: data.public_id,
-      name: file.name || "image",
-      type: file.type,
-      size: file.size,
-      provider: "cloudinary"
-    });
-  }
-
-  return uploaded;
-}
-
-async function deleteStoredQuestionImages(images) {
-  for (const im of images || []) {
-    if (!im || !im.path || im.provider === "cloudinary") continue;
-
-    try {
-      await firebaseStorage.ref().child(im.path).delete();
-    } catch (e) {
-      console.warn("Không xóa được ảnh Firebase Storage cũ:", e);
-    }
-  }
-}
-  function normalizeQuestion(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/đ/g,"d").replace(/[^a-z0-9]+/g," ").trim();}
-function showQuestionList(){
- const el=document.getElementById("questionList");if(!el)return;let html="";
- for(const k of Object.keys(GAME_LABELS)){
-  html+='<div style="margin:8px 0"><b>'+esc(GAME_LABELS[k])+'</b> ('+(roundQuestions[k]||[]).length+')</div>';
-  (roundQuestions[k]||[]).forEach((q,i)=>{
-   const n=Array.isArray(q.images)?q.images.length:0;
-   html+='<div style="padding:9px;border-top:1px solid var(--line)"><div>'+ (i+1)+'. '+esc(q.q)+(n?' <span class="gold">📷 '+n+' ảnh</span>':'')+'</div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:6px"><button class="secondary" style="padding:4px 8px" onclick="editRoundQuestion(\''+k+'\','+i+')">Sửa</button><button class="secondary" style="padding:4px 8px" onclick="removeRoundQuestion(\''+k+'\','+i+')">Xóa</button></div></div>';
-  });
- }
- el.innerHTML=html||"Chưa có câu hỏi.";
-}
-async function addRoundQuestion(){
- try{
-  await ensureAdminRoundContext();
-  const mode=document.getElementById('qMode').value,q=document.getElementById('qText').value.trim();
-  const opts=document.getElementById('qOptions').value.split(/\n/).map(x=>x.trim()).filter(Boolean);
-  const correct=Number(document.getElementById('qCorrect').value)-1,explain=document.getElementById('qExplain').value.trim(),emoji=document.getElementById('qEmoji').value.trim();
-  if(!GAME_LABELS[mode])throw new Error('Vui lòng chọn phần chơi hợp lệ.');
-  if(!q||opts.length!==3||correct<0||correct>=opts.length){alert('Mỗi câu hỏi phải có nội dung, đúng 3 phương án A, B, C và một đáp án đúng hợp lệ.');return;}
-  if(editingQuestion&&editingQuestion.mode!==mode){alert('Khi sửa câu hỏi, vui lòng giữ nguyên phần chơi.');return;}
-  const norm=normalizeQuestion(q);let dup=null;
-  for(const k of Object.keys(GAME_LABELS)){
-   const ix=(roundQuestions[k]||[]).findIndex((x,j)=>normalizeQuestion(x.q)===norm&&!(editingQuestion&&editingQuestion.mode===k&&editingQuestion.index===j));
-   if(ix>=0){dup={mode:k,index:ix+1};break;}
-  }
-  if(dup){document.getElementById('duplicateNotice').innerHTML='<span style="color:#ffca75">⚠ Câu hỏi bị trùng với câu '+dup.index+' trong '+esc(GAME_LABELS[dup.mode])+'. Hãy viết lại câu hỏi.</span>';return;}
-  const limit=imageModeLimit(mode),imageCount=currentImageCount();
-  if(limit&&imageCount===0){alert(mode==='picture'?'Câu Đuổi hình bắt chữ cần có ít nhất 1 ảnh.':'Câu Đoán xu hướng cần có ít nhất 1 ảnh hoặc biểu đồ.');return;}
-  if(limit&&imageCount>limit){alert(`Phần này chỉ được có tối đa ${limit} ảnh/câu.`);return;}
-  if(pendingQuestionFiles.some(f=>f.size>5*1024*1024)){alert('Mỗi ảnh chỉ được tối đa 5 MB.');return;}
-  const uploaded=await uploadQuestionImages(pendingQuestionFiles,mode);
-  const images=[...existingQuestionImages,...uploaded];
-  const item={q,a:opts,c:correct,e:explain,emoji,images};
-  if(editingQuestion){
-   roundQuestions[mode][editingQuestion.index]=item;
-   questionImagesToDelete.push(...editingRemovedImages);
-  }else roundQuestions[mode].push(item);
-  resetQuestionEditor();updateQuestionImageUI();showQuestionList();
-  document.getElementById('duplicateNotice').innerHTML='<span style="color:var(--green)">Đã thêm/cập nhật câu hỏi vào bản nháp. Hãy nhấn “Lưu bộ câu hỏi” để đồng bộ câu hỏi lên Firebase.</span>';
-  document.getElementById('qText').focus();
- }catch(e){console.error(e);alert(e.message||'Không thể thêm câu hỏi. Vui lòng kiểm tra đăng nhập và đợt chơi hiện tại.');}
-}
-async function removeRoundQuestion(mode,index){
- if(!adminMode)return;
- const q=roundQuestions[mode]?.[index];if(!q)return;
- if(!confirm('Bạn muốn xóa câu hỏi này khỏi bộ câu hỏi hiện tại?'))return;
- questionImagesToDelete.push(...(q.images||[]));roundQuestions[mode].splice(index,1);showQuestionList();
-}
-async function saveRoundQuestions(){
-  try{
-    await ensureAdminRoundContext();
-    const peopleSnap = await roundRoot().child("players").once("value");
-    const people = peopleSnap.val() || {};
-    if(Object.keys(people).length){
-      alert("Không thể thay đổi câu hỏi sau khi đã có người tham gia đợt này.");
-      return;
-    }
-    for(const k of Object.keys(GAME_LABELS)){
-      if(!roundQuestions[k].length){
-        alert("Phần "+GAME_LABELS[k]+" chưa có câu hỏi.");
-        return;
-      }
-    }
-    for(const mode of ["picture","trend"]){
-      const limit=imageModeLimit(mode);
-      for(let i=0;i<roundQuestions[mode].length;i++){
-        const count=Array.isArray(roundQuestions[mode][i].images)?roundQuestions[mode][i].images.length:0;
-        if(count<1||count>limit){alert(GAME_LABELS[mode]+" câu "+(i+1)+" phải có từ 1 đến "+limit+" ảnh.");return;}
-      }
-    }
-    const seen = new Map();
-    for(const k of Object.keys(GAME_LABELS)){
-      for(let i=0;i<roundQuestions[k].length;i++){
-        const n = normalizeQuestion(roundQuestions[k][i].q);
-        if(seen.has(n)){
-          const old = seen.get(n);
-          alert("Phát hiện câu hỏi trùng: "+GAME_LABELS[k]+" câu "+(i+1)+" trùng với "+GAME_LABELS[old.k]+" câu "+(old.i+1)+".");
-          return;
-        }
-        seen.set(n,{k,i});
-      }
-    }
-    const questionsToSave={};for(const k of Object.keys(GAME_LABELS)){questionsToSave[k]=(roundQuestions[k]||[]).map(q=>({q:q.q,a:q.a,c:q.c,e:q.e,emoji:q.emoji||"",images:Array.isArray(q.images)?q.images:[]}));}
-    await firebaseDB.ref("rounds/"+activeRoundId+"/questions").set(questionsToSave);
-    await deleteStoredQuestionImages(questionImagesToDelete);questionImagesToDelete=[];
-    applyRoundQuestions(questionsToSave);
-    showQuestionList();
-    document.getElementById("duplicateNotice").innerHTML =
-      '<span style="color:var(--green)">Đã lưu thành công bộ câu hỏi cho đợt '+esc(activeRoundId)+'.</span>';
-    alert("Đã lưu bộ câu hỏi cho đợt "+activeRoundId+".");
-  }catch(e){
-    console.error(e);
-    alert("Không thể lưu bộ câu hỏi: "+(e.message || e.code || e));
-  }
-}
-
-// Image question editor controls.
-document.getElementById('qMode').addEventListener('change',()=>{if(editingQuestion&&document.getElementById('qMode').value!==editingQuestion.mode){document.getElementById('qMode').value=editingQuestion.mode;alert('Hãy hoàn tất hoặc hủy sửa câu hỏi trước khi đổi phần chơi.');return;}existingQuestionImages=[];pendingQuestionFiles=[];editingRemovedImages=[];document.getElementById('qImages').value='';updateQuestionImageUI();renderQuestionImagePreview();});
-document.getElementById('qImages').addEventListener('change',function(){handleQuestionImageSelection(this);});
-updateQuestionImageUI();
 // Firebase Auth LOCAL persistence restores the Admin session after reload/reopen.
 firebaseAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(console.error);
 firebaseAuth.onAuthStateChanged(async user=>{
- if(user && user.uid===ADMIN_UID){firebaseUser=user;adminMode=true;try{await loadRound();updateAdminSessionUI();showQuestionList();}catch(e){console.error(e);}}
+ if(user && user.uid===ADMIN_UID){firebaseUser=user;adminMode=true;try{await loadRound();updateAdminSessionUI();}catch(e){console.error(e);}}
  else{firebaseUser=user||null;adminMode=false;updateAdminSessionUI();}
 });
 // A round must be explicitly opened by Admin; players cannot create a new round by refreshing.
-loadRound().then(()=>{render();showQuestionList();updateAdminSessionUI();}).catch(console.error);
+loadRound().then(()=>{render();updateAdminSessionUI();}).catch(console.error);
 </script></body></html>
