@@ -188,11 +188,12 @@ function comparePlayers(a,b){
 }
 function sortedPlayers(){return Object.values(roundPlayers||{}).filter(p=>p&&p.uid).sort(comparePlayers);}
 function rankRows(){
- const players=sortedPlayers();let previousTotal=null,previousExam=null,rank=0;
+ const players=sortedPlayers();let previousTotal=null,rank=0;
  return players.map((p,index)=>{
-  const total=scoreFor(p),exam=examScoreFor(p);
-  if(index===0||total!==previousTotal||exam!==previousExam)rank=index+1;
-  previousTotal=total;previousExam=exam;
+  const total=scoreFor(p);
+  // Đồng hạng theo điểm tổng: người có cùng điểm nhận cùng số thứ hạng.
+  if(index===0||total!==previousTotal)rank=index+1;
+  previousTotal=total;
   return {...p,rank};
  });
 }
@@ -421,7 +422,7 @@ function render(){
  document.getElementById("myPoints").textContent=p?Number(p.points||0):0;document.getElementById("myPlays").textContent=p?completedCount()+"/4":"0/4";
  const cards={quiz:"game-quiz",speed:"game-speed",picture:"game-picture",trend:"game-trend"};Object.entries(cards).forEach(([k,id])=>{const el=document.getElementById(id),btn=el.querySelector("button"),done=gameDone(k);el.classList.toggle("done",done);btn.disabled=!p||!p.startedAt||done||roundMeta.locked||roundMeta.status==="closed"||isPlayerExpired()||!GAME_META[k].questions.length;btn.textContent=done?"✓ Đã hoàn thành":(p&&p.games[k].index>0?"Tiếp tục phần chơi":"Bắt đầu");});
  const canSpin=!!p&&!!p.startedAt&&(allDone()||isPlayerExpired())&&!p.wheel.used&&!roundMeta.locked&&roundMeta.status!=="closed";const wb=document.getElementById("wheelButton");wb.disabled=!canSpin;wb.textContent=p&&p.wheel.used?"✓ Đã sử dụng lượt quay":(canSpin?"🎡 Quay may mắn":"🔒 Chưa mở khóa");document.getElementById("wheelDescription").textContent=!p?"Đăng nhập để bắt đầu.":(p.wheel.used?"Bạn đã quay một lần. Kết quả: "+p.wheel.result+" điểm.":(allDone()?"Bạn đã hoàn thành đủ 4/4 phần. Vòng quay may mắn đã mở!":(isPlayerExpired()?"Thời gian thi đã kết thúc. Vòng quay may mắn đã mở!":"Đã hoàn thành "+completedCount()+"/4 phần. Hoàn thành đủ 4 phần để mở vòng quay.")));
- const rows=rankRows();document.getElementById("ranks").innerHTML=rows.length?rows.map(x=>'<div class="rank"><span>'+(["🥇","🥈","🥉"][Math.min(x.rank-1,2)]||"⭐")+' '+esc(x.name||"Thành viên")+'<br><small class="muted">Điểm thi: '+examScoreFor(x)+' • Vòng quay: '+Number(x.wheelResult||0)+'</small></span><strong>'+Number(x.points||0)+' điểm</strong></div>').join(""): '<span class="muted">Chưa có thành viên tham gia đợt này.</span>';
+ const rows=rankRows();document.getElementById("ranks").innerHTML=rows.length?rows.map(x=>'<div class="rank"><span><b style="display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;margin-right:8px;border-radius:50%;background:#203b61;color:#f6d98a;border:1px solid #54739a;font-size:15px">'+x.rank+'</b>'+esc(x.name||"Thành viên")+'<br><small class="muted">Điểm thi: '+examScoreFor(x)+' • Vòng quay: '+Number(x.wheelResult||0)+'</small></span><strong>'+Number(x.points||0)+' điểm</strong></div>').join(""): '<span class="muted">Chưa có thành viên tham gia đợt này.</span>';
  document.getElementById("myRank").textContent=p?(rows.find(x=>x.uid===currentUid)?.rank||"—"):"—";updateRoundStatus();if(roundMeta.answersOpen)renderAnswerReview();
 }
 async function playWheel(){
